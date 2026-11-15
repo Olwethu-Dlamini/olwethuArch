@@ -43,10 +43,13 @@
   (`swaymsg -t get_outputs` shows `"power": false`, `/sys/class/backlight/intel_backlight/bl_power`
   is 4). Turn it on from a terminal, SSH or omp on the phone with
   `SWAYSOCK=$(ls /run/user/1000/sway-ipc.*.sock) swaymsg 'output * power on'`, then unlock.
-  Closing and opening the lid does **not** help, and can cause it: swayidle's 10-minute
-  `output * power off` is stored for every output, and the lid switch's `output eDP-1 enable`
-  brings the panel back with that stored power-off (reproduced: power off, disable, enable ->
-  `active=true power=false`). On 14 Nov two `swaylock` processes started in the same second
-  (18:49:57; `screensaver.sh` has a check-then-start race), the lid was closed and opened twice
-  (18:50:12-18:50:50), and the panel was found powered off at 18:52; why the key presses did not
-  trigger swayidle's `resume` is not known yet.
+  Cause found: swayidle's 10-minute `output * power off` is stored for every output, and the lid
+  rule's `output eDP-1 enable` brought the panel back with that stored power-off (reproduced:
+  power off, disable, enable -> `active=true power=false`). Fixed the same day: opening the lid
+  runs `output eDP-1 enable power on` (same test -> `power=true`), so opening and closing the lid
+  now wakes it. On 14 Nov two `swaylock` processes also started in the same second (18:49:57):
+  `screensaver.sh` checked for a lock and then started one, so copies running together each
+  started their own. It now takes a `flock` first (3 copies at once: 1 lock with it, 3 without).
+  Not explained yet: why key presses did not trigger swayidle's `resume` that evening (lid
+  closed and opened twice 18:50:12-18:50:50, panel found powered off at 18:52); an hour of
+  watching afterwards saw no repeat.

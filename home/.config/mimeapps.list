@@ -16,5 +16,6 @@ message/rfc822=userapp-Thunderbird-QAFHX3.desktop;
 x-scheme-handler/net.thunderbird=userapp-Thunderbird-3JYDX3.desktop;
 text/markdown=firefox.desktop;nvim.desktop;
 application/x-php=brave-browser.desktop;org.kde.kate.desktop;
-application/vnd.openxmlformats-officedocument.wordprocessingml.document=org.kde.kate.desktop;
+application/vnd.openxmlformats-officedocument.wordprocessingml.document=libreoffice-writer.desktop;org.kde.kate.desktop;
 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=libreoffice-calc.desktop;
+application/pdf=firefox.desktop;

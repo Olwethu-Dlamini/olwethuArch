@@ -56,3 +56,9 @@
   module cannot read `charge_types`; icons, % and the yellow/red low-battery colours are unchanged.
 - 2026-11-13 (later): the leaf is gone; the battery on the bar turns aqua instead while the 60% cap
   is on (the low-battery yellow and red still take over).
+- 2026-11-14: opening the lid now always turns the screen back on. After the 10-minute idle
+  switch-off, a lid close and open had brought the panel back still powered off, so it stayed
+  black. The idle screensaver also starts only one lock screen now (two had started at once).
+- 2026-11-16: sync of 9-11 Nov changes. `.docx` files open in LibreOffice Writer (Kate second)
+  and PDFs in Firefox; bash loads ollagi's agent wrapper when it is installed, so `claude` and
+  `omp` typed in a terminal also show on the phone.

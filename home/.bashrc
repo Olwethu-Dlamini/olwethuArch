@@ -41,3 +41,6 @@ command -v starship >/dev/null && eval "$(starship init bash)"
 export DOTNET_ROOT="$HOME/.dotnet"
 export PATH="$PATH:$HOME/.dotnet/tools"
 export DOTNET_CLI_TELEMETRY_OPTOUT=1
+
+# --- ollagi: claude and omp typed at a terminal start through ollagi (phone + laptop) ---
+[[ -r ~/work/ollagi-agents-omp/deploy/agent-wrapper.bash ]] && source ~/work/ollagi-agents-omp/deploy/agent-wrapper.bash

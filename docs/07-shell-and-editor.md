@@ -6,7 +6,9 @@ No framework. Custom parts: 50k/100k history with duplicates erased and
 `~/.local/bin` on PATH (that is where `omp` lives), `nvim` as
 `EDITOR` and aliased over `vi`/`vim`, fzf key bindings (Ctrl-R/T, Alt-C) using
 `fd` for file listing, the starship prompt if installed, and the .NET SDK
-(`DOTNET_ROOT=~/.dotnet`, `~/.dotnet/tools` on PATH, telemetry opted out).
+(`DOTNET_ROOT=~/.dotnet`, `~/.dotnet/tools` on PATH, telemetry opted out). `ls` shows
+other-writable directories (`ow`/`tw` in `LS_COLORS`) as plain bold blue: the NTFS drives under
+`/media` mount as 777 and the default blue-on-green was unreadable.
 
 ## kitty terminal (default, `kitty/kitty.conf`)
 Started as `kitty --single-instance`, so every window shares one process. Same font, padding,

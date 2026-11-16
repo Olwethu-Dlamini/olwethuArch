@@ -7,6 +7,10 @@
 
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
+# NTFS drives under /media mount as 777, so ls paints them "other-writable"
+# (blue on green, unreadable). Show them like normal directories instead.
+eval "$(dircolors -b)"
+export LS_COLORS="$LS_COLORS:ow=01;34:tw=01;34"
 PS1='[\u@\h \W]\$ '
 
 # --- history: big, no duplicates, shared between terminals ---

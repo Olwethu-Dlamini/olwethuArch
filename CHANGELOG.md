@@ -62,3 +62,5 @@
 - 2026-11-16: sync of 9-11 Nov changes. `.docx` files open in LibreOffice Writer (Kate second)
   and PDFs in Firefox; bash loads ollagi's agent wrapper when it is installed, so `claude` and
   `omp` typed in a terminal also show on the phone.
+- 2026-11-16 (later): `ls` shows the NTFS drives under `/media` in the normal bold-blue directory
+  colour; they mount as 777, so they got the "other-writable" blue on green, which was unreadable.

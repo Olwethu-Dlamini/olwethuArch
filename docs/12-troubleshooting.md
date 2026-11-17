@@ -53,3 +53,19 @@
   Not explained yet: why key presses did not trigger swayidle's `resume` that evening (lid
   closed and opened twice 18:50:12-18:50:50, panel found powered off at 18:52); an hour of
   watching afterwards saw no repeat.
+- **No response after opening the lid, rebooted by hand (2026-11-17):** not a crash. The previous
+  boot's journal (`journalctl -b -1`) has no kernel panic, oops, lockup, hung task, GPU error or
+  OOM kill that morning, and it ends in a clean `systemctl reboot` from the Sway session at 07:44:37
+  (Arch-logo left-click 07:44:26, then right-click power menu -> Reboot). Timeline: lid closed
+  06:13 with agents running (the laptop keeps running, logind ignores the lid); 06:27 a TypeScript
+  check ran out of Node heap and wrote a 256 MB core dump; 07:00 Wi-Fi lost when leaving home, no
+  network until another Wi-Fi joined at 07:32:52; 07:33:45 USB keyboard and mouse plugged in;
+  07:33:50 lid opened, Sway re-enabled the panel (waybar redrew its bar at 07:33:51); 07:33:59
+  Ethernet cable plugged in but `Wired connection 1` was not brought up. From 07:34 to 07:44 the
+  journal is almost empty, so the 10 minutes without response are not recorded: the kernel,
+  NetworkManager and Tailscale kept running, which rules out a full hang. Not explained yet; two
+  open candidates: the panel or lock screen not drawing after the lid open (like the unexplained
+  part of 14 Nov above), or memory pressure (11 GiB, no swap, several agents with 3-5 GB peaks;
+  a global OOM killed Brave the afternoon before). Next time, before rebooting: try Super+Esc,
+  then Ctrl+Alt+F2 and log in, and run `free -h`, `cat /proc/pressure/memory` and
+  `SWAYSOCK=$(ls /run/user/1000/sway-ipc.*.sock) swaymsg -t get_outputs`; that tells the two apart.

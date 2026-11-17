@@ -64,3 +64,6 @@
   `omp` typed in a terminal also show on the phone.
 - 2026-11-16 (later): `ls` shows the NTFS drives under `/media` in the normal bold-blue directory
   colour; they mount as 777, so they got the "other-writable" blue on green, which was unreadable.
+- 2026-11-17: the laptop gave no response for about 10 minutes after the lid was opened and was
+  rebooted from the power menu. The journal shows no crash; the timeline and the two open
+  candidates (screen not waking, memory pressure with no swap) are in `docs/12-troubleshooting.md`.

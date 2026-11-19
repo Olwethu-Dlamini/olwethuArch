@@ -67,3 +67,7 @@
 - 2026-11-17: the laptop gave no response for about 10 minutes after the lid was opened and was
   rebooted from the power menu. The journal shows no crash; the timeline and the two open
   candidates (screen not waking, memory pressure with no swap) are in `docs/12-troubleshooting.md`.
+- 2026-11-19: HDMI monitor showed nothing. At first the laptop saw no monitor on the port (fixed at
+  the monitor end); once it was seen, Sway kept it powered off, likely the stored idle power-off
+  from overnight; `swaymsg output HDMI-A-1 power on` turned it on. Details in
+  `docs/12-troubleshooting.md`.

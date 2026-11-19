@@ -69,3 +69,20 @@
   a global OOM killed Brave the afternoon before). Next time, before rebooting: try Super+Esc,
   then Ctrl+Alt+F2 and log in, and run `free -h`, `cat /proc/pressure/memory` and
   `SWAYSOCK=$(ls /run/user/1000/sway-ipc.*.sock) swaymsg -t get_outputs`; that tells the two apart.
+- **HDMI monitor plugged in, nothing on it (2026-11-19):** two separate problems, one after the
+  other. First, the laptop did not see a monitor on the port at all:
+  `cat /sys/class/drm/card1-HDMI-A-1/status` said `disconnected`, the EDID was empty
+  (`wc -c < /sys/class/drm/card1-HDMI-A-1/edid` gave 0), and Sway did not list `HDMI-A-1`.
+  Forcing the graphics driver to check the port again, which needs no root and changes nothing
+  (`modetest -M i915 -c`), still said `disconnected`. The keyboard, mouse and Ethernet plugged
+  in at 07:31 all showed up, but nothing came from the HDMI side; the same port had worked on
+  18 Nov 07:37-17:04. So the fault was at the monitor end (power, input source, cable seating).
+  After the user worked on the monitor end it was seen at 07:40:40 (HP V214a, 256-byte EDID).
+  Second, Sway then enabled it but kept it powered off (`swaymsg -t get_outputs`:
+  `HDMI-A-1 active=true power=false`). `swaymsg output HDMI-A-1 power on` turned it on at
+  1920x1080, right of the laptop panel. Likely cause, not proven: the same stored power-off as
+  on 14 Nov. Overnight swayidle's 10-minute `output * power off` ran, and its `resume`
+  (`output * power on`) only runs on keyboard or mouse input. Opening the lid turns on only
+  `eDP-1`, so the laptop panel looked awake while a newly connected output still got power-off.
+  A key press or mouse move should also wake it. To check: `modetest -M i915 -c | grep HDMI`
+  (`connected`?), then `swaymsg -t get_outputs` (`power`?).

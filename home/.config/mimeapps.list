@@ -19,3 +19,4 @@ application/x-php=brave-browser.desktop;org.kde.kate.desktop;
 application/vnd.openxmlformats-officedocument.wordprocessingml.document=libreoffice-writer.desktop;org.kde.kate.desktop;
 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=libreoffice-calc.desktop;
 application/pdf=firefox.desktop;
+application/json=org.kde.kate.desktop;

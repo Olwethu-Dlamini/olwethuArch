@@ -71,3 +71,5 @@
   the monitor end); once it was seen, Sway kept it powered off, likely the stored idle power-off
   from overnight; `swaymsg output HDMI-A-1 power on` turned it on. Details in
   `docs/12-troubleshooting.md`.
+- 2026-11-19 (later): `.json` files can be opened with Kate (added 16 Nov on the laptop, now in the
+  repo).

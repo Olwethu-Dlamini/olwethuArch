@@ -19,12 +19,14 @@ the only accent, red only for a nearly empty battery. 30px tall, flat, full widt
   week, Page Up/Down a month, T or Home back to today.
 - **Status group:** a click on any of the four icons (or Super+S) opens Quick Settings
   (`panels/quick_settings.py`): battery and lock/power buttons on top; Wi-Fi, Bluetooth, Power
-  Mode and Do Not Disturb tiles; volume and brightness sliders; a media row while something plays.
-  The arrow on the Wi-Fi tile lists networks in range (saved ones connect at once, new secured
-  ones ask for the password inline); the Bluetooth arrow lists paired devices (click to connect
-  or disconnect); the volume arrow picks the output and input device. Each page links to the full
-  tool (nm-connection-editor, blueman-manager, pavucontrol). Right-click Wi-Fi or Bluetooth opens
-  its page directly; right-click volume mutes; scroll on volume changes it in 5% steps.
+  Mode and Do Not Disturb tiles; volume and brightness sliders with their %; a media row while
+  something plays. Volume goes to 150% like pavucontrol: a tick marks 100%, and past it the
+  figure turns purple (boost). The arrow on the Wi-Fi tile lists networks in range (saved ones
+  connect at once, new secured ones ask for the password inline); the Bluetooth arrow lists
+  paired devices (click to connect or disconnect); the volume arrow picks the output and input
+  device. Every page has ‹ (back) and ✕ (close) at the top, and links to the full tool
+  (nm-connection-editor, blueman-manager, pavucontrol). Right-click Wi-Fi or Bluetooth opens its
+  page directly; right-click volume mutes; scroll on volume changes it in 5% steps, up to 150%.
 - **Icons:** Wi-Fi shows its signal in 4 steps; Bluetooth keeps the same logo, pale when off,
   with dots when a device is connected; volume and Wi-Fi turn pale when muted or off.
 - **Tray:** only apps that bring their own icon. nm-applet is no longer started (Quick Settings

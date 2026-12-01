@@ -34,7 +34,8 @@ Super+1..0 go, Super+Shift+1..0 send. Tab / Shift+Tab / Ctrl+Tab for
 next / previous / back-and-forth; Super+scroll cycles.
 
 ## Hardware keys
-Volume, mic mute, and brightness keys work on the lock screen (`--locked`).
+Volume, mic mute, and brightness keys work on the lock screen (`--locked`). Volume keys go up
+to 150% (boost), the same limit as the Quick Settings slider and pavucontrol.
 Print: region, saved to `~/Pictures/Screenshots` and copied to the clipboard as
 `image/png`; Shift+Print: full screen, same; Super+Print: region to file only.
 Paste a screenshot into a chat or other image-aware app with plain Ctrl+V (not Ctrl+Shift+V).

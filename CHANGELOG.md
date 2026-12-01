@@ -84,3 +84,6 @@
   corner) and the pink volume slider are gone; `toggle.sh` is removed. Sway borders, wofi and
   mako use the same palette; mako has a Do Not Disturb mode. New keys: Super+S Quick Settings,
   Super+C calendar; Super+Shift+N opens the Quick Settings Wi-Fi page instead of nmtui.
+- 2026-12-01 (later): volume boost is back: the Quick Settings slider, the volume keys and
+  scrolling on the bar icon go to 150% (pavucontrol's limit), with a tick at 100% and the % shown
+  next to the slider. Quick Settings pages have a ✕ close button next to the back arrow.

@@ -73,3 +73,14 @@
   `docs/12-troubleshooting.md`.
 - 2026-11-19 (later): `.json` files can be opened with Kate (added 16 Nov on the laptop, now in the
   repo).
+- 2026-12-01: new look modelled on macOS / GNOME: neutral greys, one purple accent, Adwaita Sans,
+  no colour per module. The Arch logo drops a system menu (Apps, Quick Settings, Sleep, Restart,
+  Shut Down, Lock Screen, Log Out); Restart, Shut Down and Log Out ask first, from the menu and
+  from Super+Esc. Clicking the clock drops a real calendar (month grid, today in purple, ‹ › and
+  scroll for months, Today button). Wi-Fi, Bluetooth, volume and battery sit in one group that
+  opens one Quick Settings panel: Wi-Fi, Bluetooth, Power Mode and Do Not Disturb tiles, volume
+  and brightness sliders, network/device/output lists behind the arrows. Bluetooth off shows a
+  pale logo. The nm-applet and blueman tray icons (the signal bars and the blue logo in the
+  corner) and the pink volume slider are gone; `toggle.sh` is removed. Sway borders, wofi and
+  mako use the same palette; mako has a Do Not Disturb mode. New keys: Super+S Quick Settings,
+  Super+C calendar; Super+Shift+N opens the Quick Settings Wi-Fi page instead of nmtui.

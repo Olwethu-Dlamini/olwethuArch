@@ -107,7 +107,7 @@ def read_known_wifi():
     for line in sh("nmcli", "-t", "-f", "NAME,TYPE", "con", "show").splitlines():
         name, kind = (terse(line) + [""])[:2]
         if kind == "802-11-wireless":
-            ssid = sh("nmcli", "-g", "802-11-wireless.ssid", "con", "show", "id", name).strip()
+            ssid = terse(sh("nmcli", "-g", "802-11-wireless.ssid", "con", "show", "id", name).strip())[0]
             known[ssid or name] = name
     return known
 
@@ -638,10 +638,17 @@ class QuickSettings(Panel):
     def connect_wifi(self, ssid, cmd, new=False):
         self.say(self.wifi_status, f"Connecting to {ssid}…")
 
+        def wifi_profiles():
+            return {uuid for uuid, kind in ((terse(line) + [""])[:2] for line in
+                                            sh("nmcli", "-t", "-f", "UUID,TYPE", "con", "show").splitlines())
+                    if kind == "802-11-wireless"}
+
         def work():
+            before = wifi_profiles() if new else set()
             ok, out = sh_ok(*cmd, timeout=45)
-            if not ok and new:  # a wrong password leaves a half-made profile behind; drop it
-                sh("nmcli", "con", "delete", "id", ssid)
+            if not ok and new:  # a wrong password leaves a half-made profile behind; drop only that one
+                for uuid in wifi_profiles() - before:
+                    sh("nmcli", "con", "delete", "uuid", uuid)
             return ok, out
 
         def done(result):

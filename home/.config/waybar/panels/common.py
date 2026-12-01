@@ -66,8 +66,9 @@ def _pid_alive(pid, name):
         return False
 
 
-def claim(name):
-    """Make this panel the only open one. Returns False when it was already open (it is now closed)."""
+def claim(name, toggle=True):
+    """Make this panel the only open one. With toggle, returns False when it was already open (it is
+    now closed); without, it always takes over (a new power action replaces the open confirm card)."""
     already_open = False
     for entry in os.listdir(RUNTIME):
         if not (entry.startswith("waybar-panel-") and entry.endswith(".pid")):
@@ -81,7 +82,7 @@ def claim(name):
         if pid != os.getpid() and _pid_alive(pid, other):
             os.kill(pid, signal.SIGTERM)
             already_open |= other == name
-    if already_open:
+    if already_open and toggle:
         return False
     with open(os.path.join(RUNTIME, f"waybar-panel-{name}.pid"), "w") as f:
         f.write(str(os.getpid()))

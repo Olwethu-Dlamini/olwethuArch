@@ -55,5 +55,5 @@ class Confirm(Panel):
 if __name__ == "__main__":
     if len(sys.argv) != 2 or sys.argv[1] not in ACTIONS:
         sys.exit(f"usage: {sys.argv[0]} {'|'.join(ACTIONS)}")
-    if claim("confirm"):
+    if claim("confirm", toggle=False):
         Confirm(sys.argv[1]).run()

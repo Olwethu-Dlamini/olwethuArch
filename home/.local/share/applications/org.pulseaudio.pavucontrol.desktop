@@ -1,0 +1,14 @@
+[Desktop Entry]
+# Overrides /usr/share/applications/org.pulseaudio.pavucontrol.desktop so pavucontrol gets a title
+# bar with a close button. Sway offers server-side decorations, so on Wayland GTK 4 draws none and
+# Sway draws only a border; under XWayland with GTK_CSD=1 GTK draws its own title bar.
+Version=1.0
+Name=Volume Control
+GenericName=Volume Control
+Comment=Adjust the volume level
+Exec=env GDK_BACKEND=x11 GTK_CSD=1 pavucontrol
+Icon=org.pulseaudio.pavucontrol
+StartupNotify=true
+Type=Application
+Categories=AudioVideo;Audio;Mixer;GTK;Settings;X-XFCE-SettingsDialog;X-XFCE-HardwareSettings;
+Keywords=pavucontrol;PulseAudio;Microphone;Volume;Fade;Balance;Headset;Speakers;Headphones;Audio;Mixer;Output;Input;Devices;Playback;Recording;System Sounds;Sound Card;Settings;Preferences;

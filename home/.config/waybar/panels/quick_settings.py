@@ -722,7 +722,8 @@ class QuickSettings(Panel):
 
     def build_sound(self):
         page, self.sound_list, _switch, _status = self.page("Sound")
-        self.footer(page, "Sound Settings…", "pavucontrol")
+        # through the desktop entry, which runs it under XWayland so it gets a close button
+        self.footer(page, "Sound Settings…", "gtk-launch", "org.pulseaudio.pavucontrol")
         return page
 
     def show_sound(self, result):

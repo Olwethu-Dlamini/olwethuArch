@@ -5,8 +5,8 @@ into sections, with an **Omarchy-style keymap** (the pre-rewrite version still e
 `~/.config/sway/config.pre-omarchy`, not mirrored here).
 
 ## Look
-- Gruvbox palette: focused border `#fe8019` (orange), unfocused `#3c3836`,
-  urgent `#fb4934`. Solid `#1d2021` wallpaper - no image to load.
+- Neutral palette with a purple accent (`docs/06`): focused border `#8b6cf6`, unfocused
+  `#2a2a2e`, urgent `#ff5a52`. Solid `#0e0e10` wallpaper - no image to load.
 - 2px borders, 6px inner / 8px outer gaps, `focus_follows_mouse yes`.
 - Font: JetBrainsMono Nerd Font 10.
 
@@ -22,7 +22,7 @@ same text and hearts, still, with the centre left clear for the password ring.
 
 ## Keybindings (`$mod` = Super)
 Omarchy-flavoured: `Return` terminal, `Space` launcher, `Escape`/`Alt+Space`
-system menu, `W` close, `Shift+B/F/T` browser/files/top, `Ctrl+V` clipboard
+system menu, `S` Quick Settings, `C` calendar, `W` close, `Shift+B/F/T` browser/files/top, `Ctrl+V` clipboard
 history (`clipboard.sh`: newest first, copied pictures shown as thumbnails),
 `K` pops up the key cheat-sheet (`keys.txt`), numbers for workspaces,
 `Tab` cycles workspaces on the current output, `Print` for screenshots (region or full screen, saved in
@@ -31,9 +31,9 @@ Volume and brightness keys use `wpctl` and `brightnessctl` and work while locked
 (`--locked`).
 
 ## Window rules
-Popups (pavucontrol, blueman, nm-connection-editor, wofi) float at fixed
-positions under the bar's right side; Firefox Picture-in-Picture floats and
-sticks; dialogs float.
+Settings windows opened from Quick Settings (pavucontrol, blueman, nm-connection-editor) float
+near the pointer, under the bar's right side; wofi floats centred; Firefox Picture-in-Picture
+floats and sticks; dialogs float.
 
 ## Autostart
 polkit-gnome agent, mako, `wl-paste --watch cliphist store` (clipboard history),

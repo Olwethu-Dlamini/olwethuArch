@@ -542,8 +542,9 @@ class QuickSettings(Panel):
         scroller.set_max_content_height(330)
         lst = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
         scroller.add(lst)
-        page.pack_start(scroller, True, True, 0)
+        page.pack_start(scroller, False, False, 0)
         status = label("", "status", ellipsize=True)
+        status.set_no_show_all(True)  # only takes space while it has something to say
         page.pack_start(status, False, False, 0)
         return page, lst, switch, status
 
@@ -568,6 +569,7 @@ class QuickSettings(Panel):
 
     def say(self, status, text, error=False):
         status.set_text(text)
+        status.set_visible(bool(text))
         css_class(status, "error", error)
 
     def open_page(self, name, rescan=True):

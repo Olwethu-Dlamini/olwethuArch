@@ -87,3 +87,5 @@
 - 2026-12-01 (later): volume boost is back: the Quick Settings slider, the volume keys and
   scrolling on the bar icon go to 150% (pavucontrol's limit), with a tick at 100% and the % shown
   next to the slider. Quick Settings pages have a ✕ close button next to the back arrow.
+- 2026-12-01 (later): the main Quick Settings page and the calendar get their own ✕ close button
+  too, so every panel can be closed with a click on it.

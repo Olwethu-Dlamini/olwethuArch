@@ -377,6 +377,8 @@ class QuickSettings(Panel):
                         False, False, 0)
         head.pack_start(button(label(G["power"], "icon", xalign=0.5), "round filled", self.power_off, "Shut Down…"),
                         False, False, 0)
+        head.pack_start(button(label(G["close"], "icon", xalign=0.5), "round filled", self.close_panel, "Close"),
+                        False, False, 0)
         page.pack_start(head, False, False, 0)
 
         grid = Gtk.Grid(column_homogeneous=True, row_spacing=8, column_spacing=8)

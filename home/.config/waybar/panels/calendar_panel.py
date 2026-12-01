@@ -11,7 +11,7 @@ import sys
 sys.dont_write_bytecode = True  # keep ~/.config free of __pycache__
 from common import Gdk, GLib, Gtk, Panel, button, claim, css_class, glyph, label  # noqa: E402
 
-CHEV_L, CHEV_R = glyph(0xF0141), glyph(0xF0142)
+CHEV_L, CHEV_R, CLOSE = glyph(0xF0141), glyph(0xF0142), glyph(0xF0156)
 
 CSS = """
 .calendar { min-width: 320px; }
@@ -44,7 +44,12 @@ class CalendarPanel(Panel):
         self.date = label(cls="big")
         head.pack_start(self.weekday, False, False, 0)
         head.pack_start(self.date, False, False, 0)
-        self.card.pack_start(head, False, False, 0)
+        top = Gtk.Box()
+        top.pack_start(head, True, True, 0)
+        close = button(label(CLOSE, "icon", xalign=0.5), "round filled", self.close_panel, "Close")
+        close.set_valign(Gtk.Align.START)
+        top.pack_start(close, False, False, 0)
+        self.card.pack_start(top, False, False, 0)
         self.card.pack_start(Gtk.Separator(), False, False, 0)
 
         nav = Gtk.Box(spacing=4)

@@ -15,10 +15,10 @@ the only accent, red only for a nearly empty battery. 30px tall, flat, full widt
   stray Enter does nothing). Right-click opens the app launcher, same as Super+Space.
 - **Clock:** click (or Super+C) drops the calendar (`panels/calendar_panel.py`): today's date
   in large type, a month grid with today in purple, ‹ › and scroll to change month, a Today
-  button, and a line about the picked day ("in 15 days · Week 51"). Keys: arrows move a day or a
-  week, Page Up/Down a month, T or Home back to today.
+  button, and a line about the picked day ("in 15 days · Week 51"); ✕ at the top right closes
+  it. Keys: arrows move a day or a week, Page Up/Down a month, T or Home back to today.
 - **Status group:** a click on any of the four icons (or Super+S) opens Quick Settings
-  (`panels/quick_settings.py`): battery and lock/power buttons on top; Wi-Fi, Bluetooth, Power
+  (`panels/quick_settings.py`): battery and lock/power/✕ (close) buttons on top; Wi-Fi, Bluetooth, Power
   Mode and Do Not Disturb tiles; volume and brightness sliders with their %; a media row while
   something plays. Volume goes to 150% like pavucontrol: a tick marks 100%, and past it the
   figure turns purple (boost). The arrow on the Wi-Fi tile lists networks in range (saved ones

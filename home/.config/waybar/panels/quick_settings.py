@@ -23,6 +23,7 @@ G = {k: glyph(v) for k, v in {
     "bt": 0xF00AF, "bt_on": 0xF00B1, "bt_off": 0xF00B2,
     "vol0": 0xF057F, "vol1": 0xF0580, "vol2": 0xF057E, "mute": 0xF075F,
     "bright": 0xF00DF, "power": 0xF0425, "chev_l": 0xF0141, "chev_r": 0xF0142, "check": 0xF012C,
+    "close": 0xF0156,
     "balanced": 0xF05D1, "power-saver": 0xF032A, "performance": 0xF04C5,
     "bell": 0xF009A, "bell_off": 0xF009B, "headphones": 0xF02CB, "speaker": 0xF04C3, "mic": 0xF036C,
     "phone": 0xF011C, "keyboard": 0xF030C, "mouse": 0xF037D, "prev": 0xF04AE, "play": 0xF040A,
@@ -533,6 +534,8 @@ class QuickSettings(Panel):
             switch.set_valign(Gtk.Align.CENTER)
             switch.connect("notify::active", lambda s, _p: None if getattr(s, "quiet", False) else on_toggle(s.get_active()))
             head.pack_start(switch, False, False, 0)
+        head.pack_start(button(label(G["close"], "icon", xalign=0.5), "round filled", self.close_panel, "Close"),
+                        False, False, 0)
         page.pack_start(head, False, False, 0)
         page.pack_start(Gtk.Separator(), False, False, 0)
 

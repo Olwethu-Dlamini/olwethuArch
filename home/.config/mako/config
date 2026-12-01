@@ -1,13 +1,17 @@
-font=JetBrainsMono Nerd Font 11
-background-color=#282828ee
-text-color=#ebdbb2
-border-color=#fe8019
-border-size=2
-border-radius=12
-padding=12
+font=Adwaita Sans 11
+background-color=#1c1c1fee
+text-color=#f2f2f5
+border-color=#35353a
+border-size=1
+border-radius=14
+padding=14
 margin=10
+width=360
 default-timeout=5000
 anchor=top-right
 [urgency=high]
-border-color=#fb4934
+border-color=#ff5a52
 default-timeout=0
+# Do Not Disturb (Quick Settings tile, or the moon on the bar): keep notifications but do not show them
+[mode=do-not-disturb]
+invisible=1

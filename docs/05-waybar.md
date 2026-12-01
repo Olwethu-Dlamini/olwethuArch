@@ -27,6 +27,13 @@ the only accent, red only for a nearly empty battery. 30px tall, flat, full widt
   device. Every page has ‹ (back) and ✕ (close) at the top, and links to the full tool
   (nm-connection-editor, blueman-manager, pavucontrol). Right-click Wi-Fi or Bluetooth opens its
   page directly; right-click volume mutes; scroll on volume changes it in 5% steps, up to 150%.
+- **pavucontrol's close button:** Sway offers server-side decorations, so on Wayland GTK draws
+  no title bar and Sway draws only a border: no ✕. "Sound Settings…" (and the launcher) start it
+  through `~/.local/share/applications/org.pulseaudio.pavucontrol.desktop`, which runs
+  `env GDK_BACKEND=x11 GTK_CSD=1 pavucontrol`: under XWayland GTK draws its own title bar.
+  `gtk-4.0/settings.ini` sets `gtk-decoration-layout=:close`, since Sway cannot minimise or
+  maximise. blueman-manager and nm-connection-editor are GTK 3 and stay without a title bar under
+  XWayland too; close them with Super+W.
 - **Icons:** Wi-Fi shows its signal in 4 steps; Bluetooth keeps the same logo, pale when off,
   with dots when a device is connected; volume and Wi-Fi turn pale when muted or off.
 - **Tray:** only apps that bring their own icon. nm-applet is no longer started (Quick Settings

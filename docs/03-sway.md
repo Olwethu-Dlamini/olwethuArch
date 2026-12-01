@@ -33,7 +33,8 @@ Volume and brightness keys use `wpctl` and `brightnessctl` and work while locked
 ## Window rules
 Settings windows opened from Quick Settings (pavucontrol, blueman, nm-connection-editor) float
 near the pointer, under the bar's right side; wofi floats centred; Firefox Picture-in-Picture
-floats and sticks; dialogs float.
+floats and sticks; dialogs float. pavucontrol started from Quick Settings or the launcher is an
+XWayland window (`class="pavucontrol"`) with its own title bar and ✕, so it has no Sway border.
 
 ## Autostart
 polkit-gnome agent, mako, `wl-paste --watch cliphist store` (clipboard history),

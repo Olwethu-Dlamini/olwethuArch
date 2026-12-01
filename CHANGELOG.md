@@ -89,3 +89,6 @@
   next to the slider. Quick Settings pages have a ✕ close button next to the back arrow.
 - 2026-12-01 (later): the main Quick Settings page and the calendar get their own ✕ close button
   too, so every panel can be closed with a click on it.
+- 2026-12-01 (later): pavucontrol (Playback / Recording / Output Devices) gets a title bar with a
+  ✕ close button: Quick Settings and the launcher start it under XWayland, where GTK draws its own
+  title bar (Sway's server-side decorations draw none on Wayland).

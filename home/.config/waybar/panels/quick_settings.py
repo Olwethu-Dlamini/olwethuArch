@@ -48,6 +48,9 @@ CSS = """
 .quick .tile.pale .icon { color: @faint; }
 .quick .divider { background: alpha(#000000, 0.18); min-width: 1px; margin: 10px 0; }
 .quick .slider-icon { font-size: 18px; color: @fg; min-width: 28px; }
+.quick .slider-value { color: @muted; font-size: 12px; font-feature-settings: "tnum"; }
+.quick .slider-value.boost { color: @accent_hi; font-weight: 600; }
+.quick scale marks, .quick scale mark indicator { color: @muted; min-height: 4px; min-width: 1px; }
 .quick .media { background: @tile; border-radius: 14px; padding: 10px 12px; }
 .quick .battery { font-size: 18px; }
 .quick .battery.critical { color: @critical; }
@@ -265,22 +268,34 @@ def row(icon, title, sub="", trailing="", on_click=None, active=False):
 
 
 class Slider(Gtk.Box):
-    """Icon button + slider. Drags are sent at most every 40 ms and outside updates are ignored meanwhile."""
+    """Icon button + slider + value. Drags are sent at most every 40 ms and outside updates are
+    ignored meanwhile. `mark` draws a tick (100% on the volume slider, where boost starts)."""
 
-    def __init__(self, on_icon, on_change, minimum=0):
+    def __init__(self, on_icon, on_change, minimum=0, maximum=100, mark=None):
         super().__init__(spacing=6)
         self.icon = button(label("", "slider-icon", xalign=0.5), "round", on_icon)
-        self.scale = Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL, minimum, 100, 1)
+        self.scale = Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL, minimum, maximum, 1)
         self.scale.set_draw_value(False)
+        if mark is not None:
+            self.scale.add_mark(mark, Gtk.PositionType.BOTTOM, None)
+        self.mark = mark
         self.scale.connect("value-changed", self._changed)
+        self.value = label("", "slider-value", xalign=1.0)
+        self.value.set_width_chars(5)
         self.on_change = on_change
         self.pending = None
         self.touched = 0.0
         self.quiet = False
         self.pack_start(self.icon, False, False, 0)
         self.pack_start(self.scale, True, True, 0)
+        self.pack_start(self.value, False, False, 0)
+
+    def _show_value(self, value):
+        self.value.set_text(f"{value}%")
+        css_class(self.value, "boost", self.mark is not None and value > self.mark)
 
     def _changed(self, scale):
+        self._show_value(int(scale.get_value()))
         if self.quiet:
             return
         self.touched = time.monotonic()
@@ -300,6 +315,7 @@ class Slider(Gtk.Box):
             self.quiet = True
             self.scale.set_value(value)
             self.quiet = False
+            self._show_value(value)
 
 
 # ---------- the panel ----------
@@ -378,7 +394,8 @@ class QuickSettings(Panel):
         sliders = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
         sliders.set_margin_top(6)
         vol_row = Gtk.Box(spacing=2)
-        self.volume = Slider(self.toggle_mute, self.set_volume)
+        # up to 150% like pavucontrol; past the tick at 100% the figure turns purple (boost)
+        self.volume = Slider(self.toggle_mute, self.set_volume, maximum=150, mark=100)
         vol_row.pack_start(self.volume, True, True, 0)
         vol_row.pack_start(button(label(G["chev_r"], "icon", xalign=0.5), "round", lambda: self.open_page("sound"),
                                   "Output device"), False, False, 0)
@@ -503,7 +520,7 @@ class QuickSettings(Panel):
         if self.state and self.state["volume"]["muted"] and value > 0:
             sh("wpctl", "set-mute", SINK, "0")
             self.state["volume"]["muted"] = False
-        sh("wpctl", "set-volume", "-l", "1.0", SINK, f"{value}%")
+        sh("wpctl", "set-volume", "-l", "1.5", SINK, f"{value}%")
 
     @staticmethod
     def set_brightness(value):

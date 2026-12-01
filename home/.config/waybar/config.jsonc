@@ -126,6 +126,7 @@
         },
         "tooltip-format": "{desc}  ·  {volume}%",
         "scroll-step": 5,
+        "max-volume": 150,
         "on-click": "~/.config/waybar/panels/quick_settings.py",
         "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
     },

@@ -1,4 +1,4 @@
-# Custom scripts: launcher, system menu, bar toggles, screensaver
+# Custom scripts: launcher, system menu, screensaver
 
 A few small scripts hold most of the hand-written behaviour.
 
@@ -17,17 +17,15 @@ wofi has no "close when focus is lost" option, so this wraps it:
    keep only `focus` changes that did not land on wofi, and poll them on fd
    `$events` every 0.3s. If another window takes focus, kill wofi.
 
-## `sway/system-menu.sh` - power menu (SUPER+Escape, or right-click the Arch logo on the bar)
+## `sway/system-menu.sh` - power menu (SUPER+Escape)
 A wofi `--dmenu` list: Lock, Suspend, Relaunch bar, Reload sway, Log out,
-Reboot, Power off - mapped to `swaylock`, `systemctl`, and `swaymsg`.
-"Relaunch bar" is a safety hatch if Waybar misbehaves.
+Reboot, Power off - mapped to `swaylock`, `systemctl`, and `swaymsg`. Log out, Reboot and
+Power off go through `waybar/panels/power_confirm.py`, the same "Shut down now?" card as the
+Arch logo menu on the bar (`docs/05`). "Relaunch bar" is a safety hatch if Waybar misbehaves.
 
-## `waybar/toggle.sh` - open-or-close popups from the bar
-`toggle.sh <app_id> <command...>`: if a window with that `app_id` exists in the
-Sway tree, kill it; otherwise launch the command detached with `setsid`. Used by
-the volume and bluetooth modules so one click opens the mixer and a
-second click closes it. It is the reason those apps get fixed floating rules in
-the Sway config.
+The bar's drop-down panels (calendar, Quick Settings, power confirm) are described in `docs/05`.
+They replaced `waybar/toggle.sh`, which opened and closed pavucontrol / blueman-manager from the
+bar.
 
 ## `sway/screensaver.sh` + `screensaver.py` - "Emelda my lala" screensaver
 swayidle runs `screensaver.sh` after 5 minutes. It skips if swaylock or a screensaver is

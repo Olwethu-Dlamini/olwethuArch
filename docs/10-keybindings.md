@@ -7,10 +7,12 @@
 |---|---|
 | Super+Return | kitty terminal (one shared process for all windows) |
 | Super+Space | launcher (`launcher.sh`) |
-| Super+Esc / Super+Alt+Space | system menu |
+| Super+Esc / Super+Alt+Space | system menu (Log out, Reboot, Power off ask first) |
+| Super+S | Quick Settings: Wi-Fi, Bluetooth, sound, brightness, power mode, Do Not Disturb |
+| Super+C | calendar |
 | Super+K | key cheat-sheet |
 | Super+Shift+B / F / T | Firefox / Thunar / top in kitty |
-| Super+Shift+N | Wi-Fi network list (`nmtui` in a floating kitty window) |
+| Super+Shift+N | Wi-Fi network list (the Quick Settings Wi-Fi page) |
 | Super+Ctrl+V | clipboard history, newest first, pictures as thumbnails (`clipboard.sh`: cliphist + wofi) |
 | Super+Ctrl+L | lock |
 | Super+Shift+C | reload Sway |

@@ -2,18 +2,20 @@
 
 Stock Arch plus packages is the baseline. These are the pieces that are mine:
 
-1. **Sway config** - Omarchy-style keymap and Gruvbox look on a bare Sway
-   (`docs/03-sway.md`).
+1. **Sway config** - Omarchy-style keymap and a neutral grey + purple look on a bare Sway
+   (`docs/03-sway.md`, `docs/06`).
 2. **`launcher.sh`** - toggling, click-away wofi launcher driven by Sway window
    events (`docs/04`).
-3. **`system-menu.sh`** and **`keys.txt`** - power menu and on-screen keymap.
+3. **`system-menu.sh`** and **`keys.txt`** - power menu (asks before power off) and on-screen keymap.
    **`screensaver.sh`/`screensaver.py`** - "Emelda my lala" with bubbling hearts before the
    lock, plus a matching still swaylock background (`docs/04`).
    **`clipboard.sh`** - clipboard history in wofi, newest first, copied pictures shown as
    thumbnails (`docs/03`).
-4. **Waybar** - flat bar, per-module colours, scroll-to-dim brightness, run as a
-   `Restart=always` user service, with **`toggle.sh`** popups and a Claude usage module next to
-   the tray (`claudebar`, built from source into `~/.local`, not a package) (`docs/05`).
+4. **Waybar** - flat neutral bar with an Arch logo system menu, a drop-down calendar and a Quick
+   Settings panel (Wi-Fi, Bluetooth, sound, brightness, power mode, Do Not Disturb), all
+   hand-written in Python + GTK layer-shell (`waybar/panels/`); run as a `Restart=always` user
+   service, with a Claude usage module next to the tray (`claudebar`, built from source into
+   `~/.local`, not a package) (`docs/05`).
 5. **Lid and battery policy** - logind ignores the lid; Sway disables only the panel. A udev
    rule keeps IdeaPad conservation mode (charge stops at about 60%) on across boots (`docs/08`).
 6. **fstab NTFS options** - user-owned, `nofail`, 10s timeout (`docs/01`).

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Drop-down under the Arch logo, laid out like the Apple menu. Item ids map to "menu-actions"
+     in config.jsonc; Restart, Shut Down and Log Out ask first (panels/power_confirm.py). -->
+<interface>
+  <object class="GtkMenu" id="menu">
+    <child>
+      <object class="GtkMenuItem" id="apps">
+        <property name="label">󰀻   Apps…</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="settings">
+        <property name="label">󰒓   Quick Settings…</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkSeparatorMenuItem" id="sep1"/>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="sleep">
+        <property name="label">󰽥   Sleep</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="reboot">
+        <property name="label">󰜉   Restart…</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="poweroff">
+        <property name="label">󰐥   Shut Down…</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkSeparatorMenuItem" id="sep2"/>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="lock">
+        <property name="label">󰌾   Lock Screen</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="logout">
+        <property name="label">󰍃   Log Out…</property>
+      </object>
+    </child>
+  </object>
+</interface>

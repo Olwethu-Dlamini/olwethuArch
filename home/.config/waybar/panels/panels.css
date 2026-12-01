@@ -1,0 +1,89 @@
+/* Panels: calendar, quick settings, power confirm. Colours come from ../colors.css. */
+* {
+    font-family: "Adwaita Sans", "JetBrainsMono Nerd Font Propo", sans-serif;
+    font-size: 13px;
+    color: @fg;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+    outline: none;
+}
+window { background: transparent; }
+
+.card {
+    background: @surface;
+    border: 1px solid @line;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 10px 30px alpha(#000000, 0.45);
+    margin: 0 4px 16px 4px;
+}
+
+.icon { font-family: "JetBrainsMono Nerd Font Propo"; font-size: 16px; }
+.title { font-size: 15px; font-weight: 600; }
+.big { font-size: 22px; font-weight: 700; }
+.sub { color: @muted; font-size: 12px; }
+.muted { color: @muted; }
+.faint { color: @faint; }
+.section { color: @muted; font-size: 11px; font-weight: 600; margin: 10px 4px 4px 4px; }
+separator { background: @line; min-height: 1px; margin: 10px 0; }
+
+/* buttons: flat by default, a soft grey on hover */
+button {
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    box-shadow: none;
+    padding: 6px 10px;
+    min-height: 0;
+    min-width: 0;
+}
+button:hover { background: @tile_hover; }
+button:active { background: @faint; }
+button.round { border-radius: 999px; padding: 6px; min-width: 22px; min-height: 22px; }
+button.filled { background: @tile; }
+button.filled:hover { background: @tile_hover; }
+button.primary { background: @accent; }
+button.primary:hover { background: @accent_hi; }
+button.primary label { color: @on_accent; font-weight: 600; }
+
+/* list rows (networks, devices, outputs) */
+button.row { padding: 8px 10px; border-radius: 10px; }
+button.row.active .icon, button.row.active .check { color: @accent_hi; }
+.check { font-family: "JetBrainsMono Nerd Font Propo"; color: @accent_hi; }
+
+entry {
+    background: @tile;
+    border: 1px solid @line;
+    border-radius: 10px;
+    padding: 6px 10px;
+    color: @fg;
+    caret-color: @fg;
+    box-shadow: none;
+}
+entry:focus { border-color: @accent; }
+
+/* sliders: thin rounded track, accent fill, white knob */
+scale { padding: 6px 0; }
+scale trough { background: @tile_hover; border-radius: 999px; min-height: 6px; border: none; }
+scale highlight { background: @accent; border-radius: 999px; }
+scale slider {
+    background: #ffffff;
+    border: none;
+    border-radius: 999px;
+    min-width: 16px;
+    min-height: 16px;
+    margin: -6px;
+    box-shadow: 0 1px 4px alpha(#000000, 0.5);
+}
+
+switch { background: @tile_hover; border: none; border-radius: 999px; min-width: 40px; }
+switch:checked { background: @accent; }
+switch slider { background: #ffffff; border: none; border-radius: 999px; min-width: 20px; min-height: 20px; margin: 2px; box-shadow: none; }
+
+scrolledwindow, viewport { background: transparent; border: none; }
+scrollbar { background: transparent; border: none; }
+scrollbar slider { background: @faint; border-radius: 999px; min-width: 4px; }
+
+tooltip { background: @surface; border: 1px solid @line; border-radius: 8px; }
+tooltip label { color: @fg; }
+spinner { color: @muted; }

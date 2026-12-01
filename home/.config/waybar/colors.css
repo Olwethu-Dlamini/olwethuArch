@@ -1,0 +1,14 @@
+/* One palette for the bar and its panels (style.css and the panels/ scripts both load this file).
+   Neutral greys like macOS / GNOME dark mode, one purple accent, red only for real alarms. */
+@define-color bar        #121214;
+@define-color surface    #1c1c1f;
+@define-color tile       #2a2a2e;
+@define-color tile_hover #35353a;
+@define-color line       alpha(#ffffff, 0.08);
+@define-color fg         #f2f2f5;
+@define-color muted      #9a9aa3;
+@define-color faint      #55555d;
+@define-color accent     #8b6cf6;
+@define-color accent_hi  #a58cff;
+@define-color on_accent  #ffffff;
+@define-color critical   #ff5a52;

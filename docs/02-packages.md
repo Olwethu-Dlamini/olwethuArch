@@ -6,7 +6,9 @@ Grouped by job:
 - **Base:** `base base-devel linux linux-firmware intel-ucode sudo nano vim man-db man-pages`
 - **Compositor/desktop:** `sway swayidle swaylock waybar wofi wmenu mako kitty foot xorg-xwayland xdg-desktop-portal-wlr xdg-desktop-portal-gtk polkit-gnome gnome-keyring seahorse`
 - **Wayland utilities:** `wl-clipboard cliphist wf-recorder brightnessctl` `grim slurp` (screenshot keys)
-  `python-gobject python-cairo gtk-layer-shell` (hearts screensaver)
+  `python-gobject python-cairo gtk-layer-shell` (hearts screensaver, and the bar's calendar and
+  Quick Settings panels, which also use `playerctl` and the `adwaita-fonts` font; both arrive as
+  dependencies, so they are not in the explicit list)
 - **Audio:** `pipewire pipewire-alsa pipewire-pulse pipewire-jack wireplumber alsa-utils pavucontrol rtkit`
 - **Network:** `networkmanager network-manager-applet tailscale wireguard-tools systemd-resolvconf bluez bluez-utils blueman`
 - **Power:** `power-profiles-daemon`
@@ -20,8 +22,8 @@ Grouped by job:
 
 No display manager, no desktop environment, no GUI settings daemons. Each
 component is a separate small program wired together by the Sway config.
-Thunar, pavucontrol, blueman and nm-connection-editor are the only GUI settings tools,
-and the bar or its tray icons open them on demand.
+Thunar, pavucontrol, blueman and nm-connection-editor are the only GUI settings tools; the
+bar's Quick Settings panel covers everyday use and links to them for the rest.
 
 ## Restore
 

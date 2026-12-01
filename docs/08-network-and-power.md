@@ -1,19 +1,23 @@
 # Network, VPN and power
 
-- **NetworkManager** manages Wi-Fi/Ethernet. Sway starts `nm-applet --indicator`, a tray
-  icon that lists the networks in range (one click connects, the password is asked once);
-  `nmtui` (Super+Shift+N) does the same in a floating kitty window. The bar has no Wi-Fi
-  module of its own; the tray icon is the one Wi-Fi control.
+- **NetworkManager** manages Wi-Fi/Ethernet. The Wi-Fi icon on the bar opens Quick Settings;
+  its Wi-Fi page (also Super+Shift+N) lists the networks in range, connects saved ones at once
+  and asks for the password of new ones inline (`nmcli dev wifi connect`; a failed join deletes
+  the half-made profile). nm-applet is no longer started; `nm-connection-editor` (from
+  `network-manager-applet`) stays as "Network Settings…".
 - **Tailscale** (`tailscaled.service`) provides the private mesh. It rewrites
   `/etc/resolv.conf`; a `resolv.pre-tailscale-backup.conf` is kept beside it, and
   `systemd-resolvconf` is installed to cooperate.
 - **WireGuard:** `wg-quick@wg0.service` is enabled; keys live in
   `/etc/wireguard` (never mirrored). `etc/NetworkManager/conf.d/unmanaged-wg.conf`
   stops NetworkManager from claiming `wg0`.
-- **Bluetooth:** `bluez` + `blueman`, service enabled.
+- **Bluetooth:** `bluez` + `blueman`, service enabled. Quick Settings switches it on/off (`rfkill
+  unblock` first) and connects paired devices; pairing a new device is done in blueman-manager,
+  whose applet keeps running for the pairing agent (its tray icon is hidden).
 - **Containers/k8s:** `docker` (+ buildx, compose) service enabled; `kubectl`
   installed, `~/.kube` is private.
-- **Power:** `power-profiles-daemon` for profile switching; lid ignored by logind
+- **Power:** `power-profiles-daemon` for profile switching (the Power Mode tile in Quick Settings
+  cycles Power Saver, Balanced, Performance); lid ignored by logind
   and handled by Sway (panel off and `power-saver` while closed, `balanced` when opened);
   swayidle locks at 5 min and blanks at 10.
 - **Battery:** Lenovo conservation mode keeps the battery at about 60% while on AC, so it
@@ -22,8 +26,8 @@
   `ideapad_acpi` binds at boot. To check it, run `cat /sys/class/power_supply/BAT0/charge_types`:
   it should show `[Long_Life]`. To charge to 100% for a trip:
   `echo 0 | sudo tee /sys/bus/platform/drivers/ideapad_acpi/VPC2004:00/conservation_mode`
-  (it turns back on at the next boot). While it is on, the battery on the bar is aqua instead
-  of green (`docs/05`).
+  (it turns back on at the next boot). While it is on, the battery on the bar is purple and
+  Quick Settings says "held at 60%" (`docs/05`).
 - **Time/mirrors:** `systemd-timesyncd`, and `reflector.timer` refreshing the ten
   fastest HTTPS mirrors from South Africa, Germany and the Netherlands (`--country ZA,DE,NL
   --latest 10 --sort rate`).

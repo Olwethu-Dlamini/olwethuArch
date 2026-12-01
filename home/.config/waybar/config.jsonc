@@ -1,10 +1,10 @@
 {
     "layer": "top",
     "position": "top",
-    "height": 28,
+    "height": 30,
     "spacing": 0,
     "modules-left": [
-        "custom/launcher",
+        "custom/arch",
         "sway/workspaces",
         "sway/mode"
     ],
@@ -12,22 +12,29 @@
         "clock"
     ],
     "modules-right": [
-        "pulseaudio",
-        "pulseaudio/slider",
-        "bluetooth",
         "cpu",
         "memory",
-        "backlight",
-        "custom/battery",
         "custom/claudebar",
-        "tray"
+        "tray",
+        "custom/dnd",
+        "group/status"
     ],
-    "custom/launcher": {
+    // Arch logo: left-click drops the system menu (like the Apple menu), right-click opens the apps
+    "custom/arch": {
         "format": "",
-        "tooltip": true,
-        "tooltip-format": "Apps (Super+Space)\nRight-click: power menu (Super+Esc)",
-        "on-click": "~/.config/sway/launcher.sh",
-        "on-click-right": "~/.config/sway/system-menu.sh"
+        "tooltip": false,
+        "menu": "on-click",
+        "menu-file": "~/.config/waybar/arch-menu.xml",
+        "menu-actions": {
+            "apps": "~/.config/sway/launcher.sh",
+            "settings": "~/.config/waybar/panels/quick_settings.py",
+            "lock": "swaylock -f",
+            "sleep": "systemctl suspend",
+            "logout": "~/.config/waybar/panels/power_confirm.py logout",
+            "reboot": "~/.config/waybar/panels/power_confirm.py reboot",
+            "poweroff": "~/.config/waybar/panels/power_confirm.py poweroff"
+        },
+        "on-click-right": "~/.config/sway/launcher.sh"
     },
     "sway/workspaces": {
         "disable-scroll": true,
@@ -35,37 +42,9 @@
         "format": "{name}"
     },
     "clock": {
-        "format": "  {:%a %d %b  %H:%M}",
-        "tooltip-format": "<tt>{calendar}</tt>",
-        "format-alt": "{:%A %d %B %Y}"
-    },
-    "pulseaudio": {
-        "format": "{icon} {volume}%",
-        "format-muted": "󰝟 muted",
-        "format-icons": {
-            "default": [
-                "󰕿",
-                "󰖀",
-                "󰕾"
-            ]
-        },
-        "on-click": "~/.config/waybar/toggle.sh pavucontrol pavucontrol",
-        "tooltip": true,
-        "scroll-step": 5,
-        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
-    },
-    "pulseaudio/slider": {
-        "min": 0,
-        "max": 100,
-        "orientation": "horizontal"
-    },
-    "custom/claudebar": {
-        "exec": "~/.local/bin/claudebar --format '{icon} {session_pct}%'",
-        "return-type": "json",
-        "interval": 300,
-        "signal": 13,
-        "tooltip": true,
-        "on-click": "xdg-open https://claude.ai/settings/usage"
+        "format": "{:%a %d %b   %H:%M}",
+        "tooltip": false,
+        "on-click": "~/.config/waybar/panels/calendar_panel.py"
     },
     "cpu": {
         "format": "󰻠 {usage}%",
@@ -77,28 +56,84 @@
         "interval": 5,
         "tooltip": true
     },
-    "backlight": {
-        "device": "intel_backlight",
-        "format": "{icon} {percent}%",
-        "format-icons": ["󰃞", "󰃟", "󰃠"],
-        "on-scroll-up": "brightnessctl set 5%+",
-        "on-scroll-down": "brightnessctl set 5%-",
-        "tooltip-format": "Scroll to change brightness"
+    "custom/claudebar": {
+        "exec": "~/.local/bin/claudebar --format '{icon} {session_pct}%'",
+        "return-type": "json",
+        "interval": 300,
+        "signal": 13,
+        "tooltip": true,
+        "on-click": "xdg-open https://claude.ai/settings/usage"
+    },
+    // blueman stays running for its pairing agent; Quick Settings replaces its tray icon
+    "tray": {
+        "icon-size": 16,
+        "spacing": 10,
+        "ignore-list": ["blueman"]
+    },
+    // a moon while notifications are silenced; empty (hidden) otherwise. Quick Settings sends signal 9.
+    "custom/dnd": {
+        "exec": "makoctl mode | grep -qx do-not-disturb && echo '󰽥' || true",
+        "interval": "once",
+        "signal": 9,
+        "tooltip-format": "Do Not Disturb is on (click to turn off)",
+        "on-click": "makoctl mode -t do-not-disturb; pkill -RTMIN+9 waybar"
+    },
+    // Wi-Fi, Bluetooth, sound and battery: one group, and every icon opens the same Quick Settings panel
+    "group/status": {
+        "orientation": "horizontal",
+        "modules": [
+            "network",
+            "bluetooth",
+            "pulseaudio",
+            "custom/battery"
+        ]
+    },
+    "network": {
+        "format-wifi": "{icon}",
+        "format-ethernet": "󰈀",
+        "format-linked": "󰤯",
+        "format-disconnected": "󰤯",
+        "format-disabled": "󰖪",
+        "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+        "tooltip-format-wifi": "{essid}  ·  {signalStrength}%",
+        "tooltip-format-ethernet": "Wired  ·  {ifname}",
+        "tooltip-format-disconnected": "Not connected",
+        "tooltip-format-disabled": "Wi-Fi is off",
+        "on-click": "~/.config/waybar/panels/quick_settings.py",
+        "on-click-right": "~/.config/waybar/panels/quick_settings.py wifi"
+    },
+    // Bluetooth keeps the same logo; off, it is drawn pale (style.css)
+    "bluetooth": {
+        "format": "󰂯",
+        "format-off": "󰂯",
+        "format-disabled": "󰂯",
+        "format-connected": "󰂱",
+        "format-no-controller": "",
+        "tooltip-format": "Bluetooth on",
+        "tooltip-format-off": "Bluetooth off",
+        "tooltip-format-disabled": "Bluetooth off",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "tooltip-format-enumerate-connected-battery": "{device_alias}  ·  {device_battery_percentage}%",
+        "on-click": "~/.config/waybar/panels/quick_settings.py",
+        "on-click-right": "~/.config/waybar/panels/quick_settings.py bluetooth"
+    },
+    "pulseaudio": {
+        "format": "{icon}",
+        "format-muted": "󰝟",
+        "format-icons": {
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "tooltip-format": "{desc}  ·  {volume}%",
+        "scroll-step": 5,
+        "on-click": "~/.config/waybar/panels/quick_settings.py",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
     },
     "custom/battery": {
         "exec": "~/.config/waybar/battery.sh",
         "return-type": "json",
         "interval": 30,
-        "tooltip": true
-    },
-    "tray": {
-        "spacing": 10
-    },
-    "bluetooth": {
-        "format": "󰂯 {status}",
-        "format-connected": "󰂱 {device_alias}",
-        "format-off": "󰂲",
-        "on-click": "~/.config/waybar/toggle.sh blueman-manager blueman-manager",
-        "tooltip": true
+        "tooltip": true,
+        "on-click": "~/.config/waybar/panels/quick_settings.py"
     }
 }

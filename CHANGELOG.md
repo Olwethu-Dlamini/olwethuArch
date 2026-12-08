@@ -92,3 +92,7 @@
 - 2026-12-01 (later): pavucontrol (Playback / Recording / Output Devices) gets a title bar with a
   ✕ close button: Quick Settings and the launcher start it under XWayland, where GTK draws its own
   title bar (Sway's server-side decorations draw none on Wayland).
+- 2026-12-08: the HDMI monitor (HP V214a) is fixed in the Sway config at 1920x1080 right of the
+  laptop panel, always with `power on`. It had come up dark again, still powered off after
+  swayidle's screen-off. If it is dark, Super+Shift+C (reload) turns it on. Details in
+  `docs/12-troubleshooting.md`.

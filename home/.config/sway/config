@@ -22,6 +22,9 @@ client.unfocused        #2a2a2e   #1c1c1f    #9a9aa3   #2a2a2e   #2a2a2e
 client.urgent           #ff5a52   #1c1c1f    #f2f2f5   #ff5a52   #ff5a52
 
 output * bg #0e0e10 solid_color
+# Laptop left, HP V214a (HDMI) right. "power on" because swayidle's `output * power off` is remembered.
+output eDP-1 pos 0 0
+output HDMI-A-1 mode 1920x1080 pos 1920 0 power on
 
 ### Input
 input type:touchpad {

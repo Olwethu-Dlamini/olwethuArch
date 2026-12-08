@@ -50,6 +50,13 @@ keep working on an external monitor or let background jobs run.
 Closing the lid also runs `powerprofilesctl set power-saver`, so agents and builds left running
 with the lid shut draw less power (slower, cooler CPU); opening it sets `balanced` again.
 
+## Monitors
+The laptop panel `eDP-1` sits at the left (`pos 0 0`); the HP V214a on HDMI (`HDMI-A-1`) sits to
+its right at 1920x1080 (`pos 1920 0`). The HDMI line ends in `power on` because swayidle's
+`output * power off` is remembered, and without it a reload or restart could bring the monitor
+back as `active` but dark. If the second screen is dark while the laptop screen works, Super+Shift+C
+(reload) turns it back on.
+
 ## Known rough edges
 
 - Popups use `move position cursor`, so they open where the bar was clicked on any resolution.

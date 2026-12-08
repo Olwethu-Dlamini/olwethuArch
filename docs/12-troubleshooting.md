@@ -86,3 +86,10 @@
   `eDP-1`, so the laptop panel looked awake while a newly connected output still got power-off.
   A key press or mouse move should also wake it. To check: `modetest -M i915 -c | grep HDMI`
   (`connected`?), then `swaymsg -t get_outputs` (`power`?).
+- **HDMI monitor dark again (2026-12-08):** the same second state as 19 Nov. The kernel saw the
+  monitor (`status` `connected`, 256-byte EDID, 1920x1080 modes) but Sway had `HDMI-A-1`
+  `power=false` with no mode. Sway had also placed the laptop panel at x=3840, leaving an empty gap.
+  Fixed for good in the Sway config: `output eDP-1 pos 0 0` and
+  `output HDMI-A-1 mode 1920x1080 pos 1920 0 power on`. Tested: `swaymsg output HDMI-A-1 power off`,
+  then `swaymsg reload`, brought it back on at 1920x1080, right of the panel. So if it is dark
+  again, Super+Shift+C (reload) is the fix.

@@ -96,3 +96,8 @@
   laptop panel, always with `power on`. It had come up dark again, still powered off after
   swayidle's screen-off. If it is dark, Super+Shift+C (reload) turns it on. Details in
   `docs/12-troubleshooting.md`.
+- 2026-12-14: sync of 10 Dec changes. Waybar shows the microphone left of CPU: click mutes or
+  unmutes, scroll sets its level, purple while muted. Brave runs under XWayland
+  (`--ozone-platform=x11`), the fix suggested for Meet's unclickable sharing bar. Kate opens
+  `.ics` calendar files. `rsync`, `wget` and `wimlib` are in the package file, and the ollagi
+  user service in the enabled units.

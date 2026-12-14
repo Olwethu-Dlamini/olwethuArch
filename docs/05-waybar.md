@@ -7,8 +7,11 @@ Modelled on macOS / GNOME: one dark bar, one text colour, grey for anything inac
 the only accent, red only for a nearly empty battery. 30px tall, flat, full width.
 
 - **Layout:** Arch logo, workspaces and sway mode on the left; the clock in the centre; on the
-  right CPU, memory and Claude usage in grey, the tray, a moon while Do Not Disturb is on, and the
-  status group: Wi-Fi, Bluetooth, volume and battery.
+  right the microphone, CPU, memory and Claude usage in grey, the tray, a moon while Do Not
+  Disturb is on, and the status group: Wi-Fi, Bluetooth, volume and battery.
+- **Microphone (`wireplumber#mic`):** the default input; a click mutes or unmutes it
+  (`wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle`), scroll changes its level in 5% steps, the
+  tooltip shows the %. The icon turns purple while muted.
 - **Arch logo:** left-click drops a system menu like the Apple menu (`arch-menu.xml`, Waybar's
   built-in `menu`): Apps, Quick Settings, Sleep, Restart, Shut Down, Lock Screen, Log Out.
   Restart, Shut Down and Log Out ask first (`panels/power_confirm.py`; Cancel has the focus, so a

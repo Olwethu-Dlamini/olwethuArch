@@ -41,6 +41,8 @@ menu separator { background: @line; min-height: 1px; margin: 5px 6px; }
 #cpu, #memory, #custom-claudebar { color: @muted; padding: 0 9px; }
 #tray { padding: 0 8px; }
 #custom-dnd { color: @accent_hi; padding: 0 8px; }
+#wireplumber.mic { color: @fg; padding: 0 8px; }
+#wireplumber.mic.source-muted, #wireplumber.mic.muted { color: @accent_hi; }
 
 /* status group: Wi-Fi, Bluetooth, sound, battery; any of them opens Quick Settings */
 #status { margin: 3px 6px 3px 2px; padding: 0 4px; border-radius: 8px; }

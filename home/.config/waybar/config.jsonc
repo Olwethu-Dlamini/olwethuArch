@@ -12,6 +12,7 @@
         "clock"
     ],
     "modules-right": [
+        "wireplumber#mic",
         "cpu",
         "memory",
         "custom/claudebar",
@@ -19,6 +20,15 @@
         "custom/dnd",
         "group/status"
     ],
+    // the microphone: click to mute or unmute, scroll for its level; purple while muted
+    "wireplumber#mic": {
+        "node-type": "Audio/Source",
+        "format": "󰍬",
+        "format-muted": "󰍭",
+        "tooltip-format": "Microphone  ·  {volume}%  (click to mute or unmute)",
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+        "scroll-step": 5
+    },
     // Arch logo: left-click drops the system menu (like the Apple menu), right-click opens the apps
     "custom/arch": {
         "format": "",

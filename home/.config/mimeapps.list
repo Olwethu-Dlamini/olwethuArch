@@ -20,3 +20,4 @@ application/vnd.openxmlformats-officedocument.wordprocessingml.document=libreoff
 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=libreoffice-calc.desktop;
 application/pdf=firefox.desktop;
 application/json=org.kde.kate.desktop;
+text/calendar=org.kde.kate.desktop;

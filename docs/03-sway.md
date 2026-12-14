@@ -67,4 +67,6 @@ back as `active` but dark. If the second screen is dark while the laptop screen 
 - Picture-in-picture windows from Brave float and stay on every workspace.
 - Brave's "is sharing your screen" bar does not accept clicks under Wayland, so a rule sends
   it to the scratchpad (hidden, share keeps running). `Super+Shift+H` toggles it.
-  Possible real fix to try after a meeting: `--ozone-platform=x11` in `brave-flags.conf`.
+  Since 2026-12-10 Brave runs under XWayland (`--ozone-platform=x11` in `brave-flags.conf`),
+  the fix this note used to suggest; the scratchpad rule stays until a Meet share confirms the
+  bar takes clicks.

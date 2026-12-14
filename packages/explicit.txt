@@ -63,6 +63,7 @@ python-cairo
 python-gobject
 reflector
 ripgrep
+rsync
 rtkit
 seahorse
 slurp
@@ -87,6 +88,8 @@ vulkan-intel
 vulkan-tools
 waybar
 wf-recorder
+wget
+wimlib
 wireguard-tools
 wireplumber
 wl-clipboard

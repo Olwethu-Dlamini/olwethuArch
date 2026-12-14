@@ -1,6 +1,6 @@
 # Packages: what is installed and why
 
-102 packages listed in `packages/explicit.txt`, only 3 from the AUR.
+105 packages listed in `packages/explicit.txt`, only 3 from the AUR.
 Grouped by job:
 
 - **Base:** `base base-devel linux linux-firmware intel-ucode sudo nano vim man-db man-pages`
@@ -12,8 +12,8 @@ Grouped by job:
 - **Audio:** `pipewire pipewire-alsa pipewire-pulse pipewire-jack wireplumber alsa-utils pavucontrol rtkit`
 - **Network:** `networkmanager network-manager-applet tailscale wireguard-tools systemd-resolvconf bluez bluez-utils blueman`
 - **Power:** `power-profiles-daemon`
-- **Files:** `thunar gvfs file-roller ntfs-3g exfatprogs dosfstools xdg-user-dirs xdg-utils filezilla`
-- **Dev:** `git github-cli neovim nodejs npm docker docker-buildx docker-compose kubectl ripgrep fd fzf starship htop jq tmux`
+- **Files:** `thunar gvfs file-roller ntfs-3g exfatprogs dosfstools xdg-user-dirs xdg-utils filezilla rsync` `wimlib` (Windows `.wim` images)
+- **Dev:** `git github-cli neovim nodejs npm docker docker-buildx docker-compose kubectl ripgrep fd fzf starship htop jq tmux wget`
 - **Apps:** `firefox thunderbird mpv kate libreoffice-fresh telegram-desktop brave-bin` (AUR)
 - **Fonts:** `ttf-jetbrains-mono ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji ttf-dejavu woff2-font-awesome`
 - **Maintenance:** `reflector pacman-contrib yay-bin` (AUR)

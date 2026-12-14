@@ -15,7 +15,8 @@
 5. Enable units from `packages/enabled-units.txt`:
    `sudo systemctl enable --now NetworkManager bluetooth docker tailscaled power-profiles-daemon systemd-timesyncd fstrim.timer paccache.timer reflector.timer`
    `kit-weekly-push.timer` is a user timer that the omp-by-oll kit's `install.sh` links and enables
-   (Thursday 18:00 push of local commits); it is listed for completeness, not installed from here.
+   (Thursday 18:00 push of local commits); `ollagi.service` is a user service linked from the
+   ollagi repo (`deploy/ollagi.service`). Both are listed for completeness, not installed from here.
 6. Restore WireGuard config separately into `/etc/wireguard`, then enable `wg-quick@wg0`.
 7. Claude usage on the bar (not a package, `install.sh` does not do it): log in to Claude Code
    with `claude`, then `git clone https://github.com/mryll/claudebar ~/.local/src/claudebar`,

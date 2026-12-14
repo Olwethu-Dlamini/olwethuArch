@@ -18,6 +18,7 @@ waybar.service
 wireplumber.service
 xdg-user-dirs.service
 kit-weekly-push.timer
+ollagi.service
 gnome-keyring-daemon.socket
 p11-kit-server.socket
 pipewire-pulse.socket

@@ -15,10 +15,12 @@ Touchpad: tap-to-click, natural scroll, disable-while-typing, two-finger scroll,
 clickfinger clicks.
 
 ## Idle and lock (swayidle)
-5 min -> hearts screensaver (`screensaver.sh`, see `docs/04`), and touching anything replaces it
-with swaylock; 10 min -> screens off (restored on activity); lock before sleep. Super+Ctrl+L
-locks straight away without the hearts. The swaylock background is `swaylock/emelda.png`: the
-same text and hearts, still, with the centre left clear for the password ring.
+5 min -> swaylock; 10 min -> screens off (input turns them back on, but not the laptop panel while
+the lid is shut: `lid.sh wake`); lock before sleep. Super+Ctrl+L locks straight away. Locking
+first means every key typed on coming back goes into the password (the hearts screensaver that
+used to come first swallowed the first keys, `docs/12`). The swaylock background is
+`swaylock/emelda.png`: "Emelda my lala" over hearts, with the centre left clear for the password
+ring (`docs/04`).
 
 ## Keybindings (`$mod` = Super)
 Omarchy-flavoured: `Return` terminal, `Space` launcher, `Escape`/`Alt+Space`
@@ -44,9 +46,15 @@ systemd user import of the Wayland environment so user services can reach the se
 restarted through systemd on every reload (`exec_always`).
 
 ## Lid handling
-logind ignores the lid (`etc/systemd/logind.conf.d/lid-ignore.conf`); Sway turns
-the internal panel `eDP-1` off/on on lid close/open. Result: close the lid and
-keep working on an external monitor or let background jobs run.
+logind ignores the lid (`etc/systemd/logind.conf.d/lid-ignore.conf`); Sway handles it. Closing
+runs `sway/lid.sh close`: with another screen on, the internal panel `eDP-1` is disabled, so its
+workspaces move to that screen; as the only screen it is just powered off, so the lock screen
+stays on it and gets every key typed after the lid opens (disabling it removed the lock surface,
+and keys typed before swaylock drew a new one were lost). Opening runs
+`output eDP-1 enable power on`, which brings it back from either state. Result: close the lid and
+keep working on an external monitor or let background jobs run. One gap: a monitor plugged in
+while the lid is already shut finds the panel still in the layout (dark); open and close the lid
+once.
 
 Closing the lid also runs `powerprofilesctl set power-saver`, so agents and builds left running
 with the lid shut draw less power (slower, cooler CPU); opening it sets `balanced` again.

@@ -37,12 +37,13 @@ input type:touchpad {
 }
 
 ### Idle / lock
-# 5 min: hearts screensaver; any input closes it and swaylock takes over (screensaver.sh).
-# Backgrounded with & because swayidle -w waits for every command to finish.
+# 5 min: lock. Lock first, so every key typed after coming back goes into the password
+# (the old hearts screensaver swallowed the first keys before swaylock was up).
+# 10 min: screens off; input turns them on again, but not the panel while the lid is shut.
 exec swayidle -w \
-    timeout 300 '~/.config/sway/screensaver.sh &' \
+    timeout 300 'swaylock -f' \
     timeout 600 'swaymsg "output * power off"' \
-        resume 'swaymsg "output * power on"' \
+        resume '~/.config/sway/lid.sh wake' \
     before-sleep 'swaylock -f'
 
 ### Autostart
@@ -159,6 +160,8 @@ exec gnome-keyring-daemon --start --components=secrets
 
 ### Lid: turn the panel off but keep the system running (logind ignores the lid switch).
 ### Closed, the CPU drops to power-saver so agents keep working on less power; opened, back to balanced.
+### lid.sh only disables the panel when another screen is on; alone it is powered off, so the
+### lock screen stays on it and gets every key typed after opening the lid.
 ### "power on" because swayidle's `output * power off` is remembered and `enable` alone keeps it.
-bindswitch --reload --locked lid:on output eDP-1 disable; exec powerprofilesctl set power-saver
+bindswitch --reload --locked lid:on exec ~/.config/sway/lid.sh close
 bindswitch --reload --locked lid:off output eDP-1 enable power on; exec powerprofilesctl set balanced

@@ -7,8 +7,9 @@ Stock Arch plus packages is the baseline. These are the pieces that are mine:
 2. **`launcher.sh`** - toggling, click-away wofi launcher driven by Sway window
    events (`docs/04`).
 3. **`system-menu.sh`** and **`keys.txt`** - power menu (asks before power off) and on-screen keymap.
-   **`screensaver.sh`/`screensaver.py`** - "Emelda my lala" with bubbling hearts before the
-   lock, plus a matching still swaylock background (`docs/04`).
+   **`swaylock/make-image.py`** - the "Emelda my lala" hearts picture behind the lock screen
+   (`docs/04`). **`lid.sh`** - laptop panel off on lid close without losing the lock screen's
+   keys (`docs/03`).
    **`clipboard.sh`** - clipboard history in wofi, newest first, copied pictures shown as
    thumbnails (`docs/03`).
 4. **Waybar** - flat neutral bar with an Arch logo system menu, a drop-down calendar and a Quick

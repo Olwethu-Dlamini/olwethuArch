@@ -15,12 +15,9 @@
   `cat /sys/class/power_supply/BAT0/charge_types` (`[Long_Life]` means it is on). To turn it on now,
   run `echo 1 | sudo tee /sys/bus/platform/drivers/ideapad_acpi/VPC2004:00/conservation_mode`. If it
   is off after a reboot, check that `/etc/udev/rules.d/90-ideapad-conservation.rules` is installed.
-- **Screen locks at 5 min with no hearts:** the screensaver failed and `screensaver.sh` locked
-  instead. Run `python3 ~/.config/sway/screensaver.py` from a terminal to see the error (it needs
-  `python-gobject`, `python-cairo`, `gtk3`, `gtk-layer-shell`). Press any key to close it.
-- **Hearts never appear after editing the Sway config:** `swayidle` is started with `exec`, so a
-  reload does not restart it. Log out and back in, or `pkill swayidle` and re-run the swayidle
-  line from the config with `swaymsg exec`.
+- **Idle lock or lid change not taking effect after editing the Sway config:** `swayidle` is
+  started with `exec`, so a reload does not restart it. Log out and back in, or `pkill swayidle`
+  and re-run the swayidle line from the config with `swaymsg exec`.
 - **Pictures missing from clipboard history (Super+Ctrl+V):** check the recorder runs with
   `pgrep -af 'wl-paste --watch cliphist'`; copied pictures show up in `cliphist list` as
   `[[ binary data ... png ... ]]`. Thumbnails live in `~/.cache/cliphist-thumbs` and can be deleted
@@ -93,3 +90,19 @@
   `output HDMI-A-1 mode 1920x1080 pos 1920 0 power on`. Tested: `swaymsg output HDMI-A-1 power off`,
   then `swaymsg reload`, brought it back on at 1920x1080, right of the panel. So if it is dark
   again, Super+Shift+C (reload) is the fix.
+- **First password after opening the lid or coming back is wrong (fixed 2026-12-15):** pressing
+  Backspace first, then typing the password, worked. Journal: `pam_unix(swaylock:auth):
+  authentication failure` on 10 Dec at 07:35:07, 4 s after the lid opened, and on 13 and 14 Dec
+  with no lid event, each followed by a success seconds later. Two causes, both reproduced in a
+  nested headless Sway with a virtual keyboard and a stand-in for PAM (no real password used):
+  1. The hearts screensaver: the first key only closed the hearts, and swaylock started about
+     0.2 s later. Typing `secret` + Enter onto the hearts reached swaylock as `cret` or `ret`.
+     A Backspace first closed the hearts and cost nothing. Fix: swayidle starts swaylock itself
+     at 5 min; the animated hearts are gone (the same picture stays as the lock background).
+  2. The lid: closing it disabled `eDP-1`, which also removed swaylock's lock surface. While no
+     lock surface exists Sway drops keys, so keys typed after opening the lid, until swaylock
+     drew a new one, were lost. Fix: `lid.sh close` disables the panel only when another screen
+     is on; as the only screen it is powered off, so the lock surface stays and gets every key.
+     Test in the headless Sway (60 keys 10 ms apart from the moment of opening, 8 runs each):
+     after a disable 1 to 3 keys were lost in every run, after a power off none. A real panel
+     takes longer to power up than a headless one, so likely more keys were lost on the laptop.

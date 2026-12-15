@@ -104,3 +104,9 @@
 - 2026-12-15: sync of 14 Dec changes. `blueman-applet` starts with Sway, for Bluetooth pairing and
   receiving files sent from a phone (`bluez-obex`, now in the package file); its tray icon stays
   hidden.
+- 2026-12-15 (later): the first password typed after opening the lid or coming back to the
+  screen is no longer wrong (Backspace first is not needed any more). The screen now locks
+  straight away at 5 min; the moving hearts screensaver is gone because it swallowed the first
+  keys, and the same hearts picture stays behind the lock screen. Closing the lid with no other
+  screen only powers the panel off, so the lock screen keeps every key typed after opening it.
+  Details in `docs/12-troubleshooting.md`.

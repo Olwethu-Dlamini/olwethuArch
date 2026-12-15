@@ -1,4 +1,4 @@
-# Custom scripts: launcher, system menu, screensaver
+# Custom scripts: launcher, system menu, lock picture, lid
 
 A few small scripts hold most of the hand-written behaviour.
 
@@ -27,22 +27,18 @@ The bar's drop-down panels (calendar, Quick Settings, power confirm) are describ
 They replaced `waybar/toggle.sh`, which opened and closed pavucontrol / blueman-manager from the
 bar.
 
-## `sway/screensaver.sh` + `screensaver.py` - "Emelda my lala" screensaver
-swayidle runs `screensaver.sh` after 5 minutes. It skips if swaylock or a screensaver is
-already up, runs `screensaver.py`, and when that exits starts `swaylock -f`. A crash or a
-missing library therefore still locks the screen.
+## `swaylock/make-image.py` - the lock screen picture
+`make-image.py [W H]` draws the swaylock background `emelda.png`: "Emelda my lala" in cream Noto
+Serif bold italic with a red glow over about 140 hearts (Gruvbox reds, pinks, orange), leaving the
+centre clear for the password ring. Run it after changing the text, colours, or screen size.
+Until 15 Dec an animated version of this picture ran as a screensaver before the lock
+(`screensaver.sh`/`screensaver.py`); it was removed because its first keys never reached
+swaylock (`docs/12`).
 
-`screensaver.py` is a GTK3 layer-shell overlay on every output (covers the bar, keyboard
-exclusive, pointer hidden): "Emelda my lala" in cream Noto Serif bold italic with a red glow and
-a slow heartbeat pulse, over about 150 hearts (Gruvbox reds, pinks, orange) that rise, wobble and
-pop before reaching the top. Hearts and the title are pre-rendered sprites, so a 1920x1080 frame
-takes about 2.4 ms to draw at 24 fps. It closes on any key, click, scroll, touch, or a mouse move
-of more than 25px (moves in the first 1.5 s are ignored). It also quits on its own when swaylock
-is running, so the lock taken before sleep is not followed by a second one. The screen is *not*
-locked while the hearts are showing.
-
-`swaylock/make-image.py [W H]` redraws the still lock background `emelda.png` from the same
-heart and title code; run it after changing the text, colours, or screen size.
+## `sway/lid.sh` - lid close and screen wake
+`lid.sh close` (Sway's lid switch) and `lid.sh wake` (swayidle's resume): the laptop panel is
+disabled only when another screen is on, otherwise powered off, and stays off on wake while the
+lid is shut. Details in `docs/03`.
 
 ## Key cheat-sheet
 `SUPER+K` pipes `sway/keys.txt` into `wofi --dmenu`, giving an on-screen

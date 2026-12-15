@@ -69,8 +69,8 @@ the only accent, red only for a nearly empty battery. 30px tall, flat, full widt
 
 ## The panels (`waybar/panels/`)
 
-Python + GTK3 + gtk-layer-shell (`python-gobject`, `gtk-layer-shell`), the same stack as the
-screensaver, so no extra toolkit. `common.py` holds what they share:
+Python + GTK3 + gtk-layer-shell (`python-gobject`, `gtk-layer-shell`), no extra toolkit.
+`common.py` holds what they share:
 
 - Each panel is a transparent full-screen layer-shell window on the overlay layer with one card
   on it. A click outside the card (the bar included) or Esc closes it, like a menu.

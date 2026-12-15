@@ -38,9 +38,10 @@ XWayland window (`class="pavucontrol"`) with its own title bar and ✕, so it ha
 
 ## Autostart
 polkit-gnome agent, mako, `wl-paste --watch cliphist store` (clipboard history),
-`gnome-keyring-daemon` (secret store for Brave passwords), and a systemd user import of the
-Wayland environment so user services can reach the session. Waybar is restarted
-through systemd on every reload (`exec_always`).
+`gnome-keyring-daemon` (secret store for Brave passwords), `blueman-applet` (Bluetooth pairing
+agent and receiving files sent from a phone, with `bluez-obex`; its tray icon is hidden), and a
+systemd user import of the Wayland environment so user services can reach the session. Waybar is
+restarted through systemd on every reload (`exec_always`).
 
 ## Lid handling
 logind ignores the lid (`etc/systemd/logind.conf.d/lid-ignore.conf`); Sway turns

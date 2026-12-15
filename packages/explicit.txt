@@ -4,6 +4,7 @@ base-devel
 bash-completion
 blueman
 bluez
+bluez-obex
 bluez-utils
 brave-bin
 brightnessctl

@@ -50,6 +50,8 @@ exec_always systemctl --user import-environment WAYLAND_DISPLAY SWAYSOCK XDG_CUR
 exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 exec mako
 exec wl-paste --watch cliphist store
+# Bluetooth pairing agent and receiver for files sent from phones (OBEX); its tray icon is hidden in waybar
+exec blueman-applet
 exec_always systemctl --user restart waybar.service
 
 ### Keybindings (Omarchy-style)

@@ -101,3 +101,6 @@
   (`--ozone-platform=x11`), the fix suggested for Meet's unclickable sharing bar. Kate opens
   `.ics` calendar files. `rsync`, `wget` and `wimlib` are in the package file, and the ollagi
   user service in the enabled units.
+- 2026-12-15: sync of 14 Dec changes. `blueman-applet` starts with Sway, for Bluetooth pairing and
+  receiving files sent from a phone (`bluez-obex`, now in the package file); its tray icon stays
+  hidden.

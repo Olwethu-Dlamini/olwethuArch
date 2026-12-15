@@ -10,7 +10,7 @@ Grouped by job:
   Quick Settings panels, which also use `playerctl` and the `adwaita-fonts` font; both arrive as
   dependencies, so they are not in the explicit list)
 - **Audio:** `pipewire pipewire-alsa pipewire-pulse pipewire-jack wireplumber alsa-utils pavucontrol rtkit`
-- **Network:** `networkmanager network-manager-applet tailscale wireguard-tools systemd-resolvconf bluez bluez-utils blueman`
+- **Network:** `networkmanager network-manager-applet tailscale wireguard-tools systemd-resolvconf bluez bluez-utils bluez-obex blueman`
 - **Power:** `power-profiles-daemon`
 - **Files:** `thunar gvfs file-roller ntfs-3g exfatprogs dosfstools xdg-user-dirs xdg-utils filezilla rsync` `wimlib` (Windows `.wim` images)
 - **Dev:** `git github-cli neovim nodejs npm docker docker-buildx docker-compose kubectl ripgrep fd fzf starship htop jq tmux wget`

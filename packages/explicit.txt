@@ -21,6 +21,8 @@ filezilla
 firefox
 foot
 fzf
+gamemode
+gamescope
 git
 github-cli
 gnome-keyring
@@ -91,6 +93,8 @@ waybar
 wf-recorder
 wget
 wimlib
+wine
+winetricks
 wireguard-tools
 wireplumber
 wl-clipboard

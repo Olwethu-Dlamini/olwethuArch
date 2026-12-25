@@ -22,7 +22,7 @@ chmod +x "$HOME/.config/sway/launcher.sh" "$HOME/.config/sway/system-menu.sh" \
     "$HOME/.config/sway/lid.sh" "$HOME/.config/swaylock/make-image.py" \
     "$HOME/.config/sway/clipboard.sh" "$HOME/.config/waybar/battery.sh" \
     "$HOME/.config/waybar/panels/calendar_panel.py" "$HOME/.config/waybar/panels/quick_settings.py" \
-    "$HOME/.config/waybar/panels/power_confirm.py"
+    "$HOME/.config/waybar/panels/power_confirm.py" "$HOME/fifa18.sh" "$HOME/fifa-boost.sh"
 
 systemctl --user daemon-reload
 systemctl --user enable waybar.service

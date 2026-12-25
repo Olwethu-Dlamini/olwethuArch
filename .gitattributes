@@ -1,0 +1,2 @@
+# Keep the CRLF line endings FIFA writes; core.autocrlf=input would store this file with LF.
+fifasetup.ini -text

@@ -110,3 +110,15 @@
   keys, and the same hearts picture stays behind the lock screen. Closing the lid with no other
   screen only powers the panel off, so the lock screen keeps every key typed after opening it.
   Details in `docs/12-troubleshooting.md`.
+- 2026-12-25: FIFA 18 plays fullscreen at about 45 fps in a match (it was 6-13 and froze).
+  `~/fifa18.sh` starts it under Wine + DXVK inside gamescope: the game draws 1280x720 (its
+  minimum) and gamescope stretches it to the panel. It runs in its own systemd scope, so the
+  ollagi RAM watcher can no longer pause it with an agent session. Its graphics settings
+  (low, no anti-aliasing, DX11, fullscreen) are in the prefix's `fifasetup.ini`; only the saves
+  folder is linked to the Windows `Documents\FIFA 18`. `~/fifa-boost.sh` (run once, needs sudo)
+  installs gamescope, sets the performance power profile, and adds
+  `etc/tmpfiles.d/fifa-power.conf`, which raises the firmware power cap from 10/12 W to
+  20/25 W at every boot (graphics clock 550 -> 1100 MHz). In Sway the game window keeps the
+  workspace/launcher shortcuts and stops the 5 min lock and 10 min screen-off while it is on
+  screen, because gamepad input does not count as activity. Wine's OpenGL renderer is faster
+  but hangs the GPU on this chip; DXVK has not.

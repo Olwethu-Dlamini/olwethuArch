@@ -153,6 +153,11 @@ bindsym $mod+Shift+h [title="is sharing your screen"] scratchpad show
 # Meet call popup (its title has no "- Brave" suffix, unlike normal browser windows)
 for_window [app_id="brave-browser" title="^Meet - (?!.*Brave$)"] floating enable, sticky enable, resize set 640 440
 for_window [window_role="pop-up|dialog"] floating enable
+# gamescope (FIFA) grabs the keyboard in fullscreen; keep sway's shortcuts (workspaces, launcher) working.
+for_window [app_id="gamescope"] shortcuts_inhibitor disable
+# Gamepad input is not keyboard/mouse activity, so swayidle would lock (5 min) and blank (10 min)
+# mid-match; no idle while the game is on screen.
+for_window [app_id="gamescope"] inhibit_idle visible
 
 include /etc/sway/config.d/*
 

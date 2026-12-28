@@ -40,11 +40,12 @@ input type:touchpad {
 # 5 min: lock. Lock first, so every key typed after coming back goes into the password
 # (the old hearts screensaver swallowed the first keys before swaylock was up).
 # 10 min: screens off; input turns them on again, but not the panel while the lid is shut.
-exec swayidle -w \
-    timeout 300 'swaylock -f' \
+# lock.sh is swaylock plus a log; read it with: journalctl -t lock.sh -t swaylock -t lid.sh -t swayidle -t sway
+exec systemd-cat -t swayidle swayidle -d -w \
+    timeout 300 '~/.config/sway/lock.sh' \
     timeout 600 'swaymsg "output * power off"' \
         resume '~/.config/sway/lid.sh wake' \
-    before-sleep 'swaylock -f'
+    before-sleep '~/.config/sway/lock.sh'
 
 ### Autostart
 exec_always systemctl --user import-environment WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP
@@ -71,7 +72,7 @@ bindsym $mod+Shift+b exec firefox
 bindsym $mod+Shift+f exec thunar
 bindsym $mod+Shift+t exec $term top
 bindsym $mod+Ctrl+v exec ~/.config/sway/clipboard.sh
-bindsym $mod+Ctrl+l exec swaylock -f
+bindsym $mod+Ctrl+l exec ~/.config/sway/lock.sh
 bindsym $mod+Shift+c reload
 bindsym $mod+comma exec makoctl dismiss
 bindsym $mod+Shift+comma exec makoctl dismiss --all
@@ -169,4 +170,4 @@ exec gnome-keyring-daemon --start --components=secrets
 ### lock screen stays on it and gets every key typed after opening the lid.
 ### "power on" because swayidle's `output * power off` is remembered and `enable` alone keeps it.
 bindswitch --reload --locked lid:on exec ~/.config/sway/lid.sh close
-bindswitch --reload --locked lid:off output eDP-1 enable power on; exec powerprofilesctl set balanced
+bindswitch --reload --locked lid:off output eDP-1 enable power on; exec ~/.config/sway/lid.sh opened

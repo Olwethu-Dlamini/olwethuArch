@@ -23,7 +23,7 @@ G = {k: glyph(v) for k, v in {
     "bt": 0xF00AF, "bt_on": 0xF00B1, "bt_off": 0xF00B2,
     "vol0": 0xF057F, "vol1": 0xF0580, "vol2": 0xF057E, "mute": 0xF075F,
     "bright": 0xF00DF, "power": 0xF0425, "chev_l": 0xF0141, "chev_r": 0xF0142, "check": 0xF012C,
-    "close": 0xF0156,
+    "close": 0xF0156, "night": 0xF0594,
     "balanced": 0xF05D1, "power-saver": 0xF032A, "performance": 0xF04C5,
     "bell": 0xF009A, "bell_off": 0xF009B, "headphones": 0xF02CB, "speaker": 0xF04C3, "mic": 0xF036C,
     "phone": 0xF011C, "keyboard": 0xF030C, "mouse": 0xF037D, "prev": 0xF04AE, "play": 0xF040A,
@@ -34,6 +34,7 @@ G = {k: glyph(v) for k, v in {
 PROFILE_NAMES = {"power-saver": "Power Saver", "balanced": "Balanced", "performance": "Performance"}
 SINK = "@DEFAULT_AUDIO_SINK@"
 BATTERY = "/sys/class/power_supply/BAT0"
+NIGHTLIGHT = os.path.join(HERE, "nightlight.sh")
 
 CSS = """
 .quick { min-width: 360px; }
@@ -215,6 +216,7 @@ def read_media():
 def read_main():
     return {"wifi": read_wifi(), "bt": read_bluetooth(), "volume": read_volume(), "brightness": read_brightness(),
             "profiles": read_profiles(), "dnd": "do-not-disturb" in sh("makoctl", "mode"),
+            "night": sh(NIGHTLIGHT, "status").strip() == "on",
             "battery": read_battery(), "media": read_media()}
 
 
@@ -391,6 +393,8 @@ class QuickSettings(Panel):
         grid.attach(self.bt_tile, 1, 0, 1, 1)
         grid.attach(self.power_tile, 0, 1, 1, 1)
         grid.attach(self.dnd_tile, 1, 1, 1, 1)
+        self.night_tile = Tile("Night Light", self.toggle_night)
+        grid.attach(self.night_tile, 0, 2, 1, 1)
         page.pack_start(grid, False, False, 0)
 
         sliders = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
@@ -455,6 +459,7 @@ class QuickSettings(Panel):
         self.power_tile.set(G.get(p, G["balanced"]), PROFILE_NAMES.get(p, p.title() or "Unavailable"),
                             p in ("power-saver", "performance"))
         self.dnd_tile.set(G["bell_off"] if s["dnd"] else G["bell"], "On" if s["dnd"] else "Off", s["dnd"])
+        self.night_tile.set(G["night"], "On" if s["night"] else "Off", s["night"], pale=not s["night"])
 
         v = s["volume"]
         icon = G["mute"] if v["muted"] or v["volume"] == 0 else G[f"vol{min(2, v['volume'] // 34)}"]
@@ -514,6 +519,9 @@ class QuickSettings(Panel):
             sh("makoctl", "mode", "-t", "do-not-disturb")
             sh("pkill", "-RTMIN+9", "waybar")  # custom/dnd on the bar
         self.after(work, delay=0.1)
+
+    def toggle_night(self):
+        self.after(lambda: sh(NIGHTLIGHT, "toggle"), delay=0.3)
 
     def toggle_mute(self):
         self.after(lambda: sh("wpctl", "set-mute", SINK, "toggle"), delay=0.1)

@@ -6,6 +6,7 @@ Grouped by job:
 - **Base:** `base base-devel linux linux-firmware intel-ucode sudo nano vim man-db man-pages`
 - **Compositor/desktop:** `sway swayidle swaylock waybar wofi wmenu mako kitty foot xorg-xwayland xdg-desktop-portal-wlr xdg-desktop-portal-gtk polkit-gnome gnome-keyring seahorse`
 - **Wayland utilities:** `wl-clipboard cliphist wf-recorder brightnessctl` `grim slurp` (screenshot keys)
+  `gammastep` (the Night Light tile)
   `python-gobject python-cairo gtk-layer-shell` (the bar's calendar and Quick Settings panels,
   which also use `playerctl` and the `adwaita-fonts` font; both arrive as dependencies, so they
   are not in the explicit list; `python-cairo` also draws the lock screen picture)

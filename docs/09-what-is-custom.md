@@ -13,7 +13,7 @@ Stock Arch plus packages is the baseline. These are the pieces that are mine:
    **`clipboard.sh`** - clipboard history in wofi, newest first, copied pictures shown as
    thumbnails (`docs/03`).
 4. **Waybar** - flat neutral bar with an Arch logo system menu, a drop-down calendar and a Quick
-   Settings panel (Wi-Fi, Bluetooth, sound, brightness, power mode, Do Not Disturb), all
+   Settings panel (Wi-Fi, Bluetooth, sound, brightness, power mode, Do Not Disturb, Night Light), all
    hand-written in Python + GTK layer-shell (`waybar/panels/`); run as a `Restart=always` user
    service, with a Claude usage module next to the tray (`claudebar`, built from source into
    `~/.local`, not a package) (`docs/05`).

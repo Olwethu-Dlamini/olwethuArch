@@ -532,7 +532,7 @@ class QuickSettings(Panel):
         self.after(lambda: sh("playerctl", cmd), delay=0.4)
 
     def lock(self):
-        spawn("swaylock", "-f")
+        spawn(os.path.expanduser("~/.config/sway/lock.sh"))
         self.close_panel()
 
     def power_off(self):

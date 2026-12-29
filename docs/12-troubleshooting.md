@@ -106,3 +106,15 @@
      Test in the headless Sway (60 keys 10 ms apart from the moment of opening, 8 runs each):
      after a disable 1 to 3 keys were lost in every run, after a power off none. A real panel
      takes longer to power up than a headless one, so likely more keys were lost on the laptop.
+- **Lock picture shows but does not respond (2026-12-28, cause not found yet):** lid closed 17:04:58,
+  opened 17:04:59, power button 17:05:05. The kernel was alive (the shutdown was clean), there was
+  no suspend, GPU hang or OOM, and no password attempt was logged. Sway and swaylock had logged
+  nothing: `swaylock -f` sends its messages to `/dev/null` and Sway's went to the console. Both now
+  go to the journal (`sway/lock.sh`, and the `sway` function in `.bashrc`).
+  If it happens again: press a few keys and wait 10 s. Try Ctrl+Alt+F2, log in, run
+  `pkill -USR1 swaylock` (unlocks), then Ctrl+Alt+F1. If that fails, press the power button briefly;
+  holding it can lose the last log lines. After a reboot:
+  `journalctl -b -1 -t lock.sh -t swaylock -t lid.sh -t swayidle -t sway`.
+  - `sway=stuck`: Sway itself hangs.
+  - `sway=ok` and no `input reached sway` after the key presses: keyboard input or Sway's input handling.
+  - `sway=ok`, input arrives, picture still frozen: swaylock, or Sway not passing it the keys.

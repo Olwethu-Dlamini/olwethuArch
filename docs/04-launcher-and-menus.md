@@ -19,7 +19,7 @@ wofi has no "close when focus is lost" option, so this wraps it:
 
 ## `sway/system-menu.sh` - power menu (SUPER+Escape)
 A wofi `--dmenu` list: Lock, Suspend, Relaunch bar, Reload sway, Log out,
-Reboot, Power off - mapped to `swaylock`, `systemctl`, and `swaymsg`. Log out, Reboot and
+Reboot, Power off - mapped to `lock.sh`, `systemctl`, and `swaymsg`. Log out, Reboot and
 Power off go through `waybar/panels/power_confirm.py`, the same "Shut down now?" card as the
 Arch logo menu on the bar (`docs/05`). "Relaunch bar" is a safety hatch if Waybar misbehaves.
 
@@ -35,10 +35,19 @@ Until 15 Dec an animated version of this picture ran as a screensaver before the
 (`screensaver.sh`/`screensaver.py`); it was removed because its first keys never reached
 swaylock (`docs/12`).
 
+## `sway/lock.sh` - lock the screen and keep a log
+Locks like `swaylock -f` (returns once the screen is locked, and the lock outlives whatever
+started it), but keeps swaylock's messages, which `-f` sends to `/dev/null`. While locked it checks
+every 5 s and logs changes: whether Sway answers, which screens are on, what swaylock is waiting
+for, and that keyboard or mouse input arrives (never which key). Read it with
+`journalctl -t lock.sh -t swaylock -t lid.sh -t swayidle -t sway`; `docs/12` says how to use it
+after a frozen lock screen.
+
 ## `sway/lid.sh` - lid close and screen wake
 `lid.sh close` (Sway's lid switch) and `lid.sh wake` (swayidle's resume): the laptop panel is
 disabled only when another screen is on, otherwise powered off, and stays off on wake while the
-lid is shut. Details in `docs/03`.
+lid is shut. `lid.sh opened` sets the CPU back to balanced. Each run is logged
+(`journalctl -t lid.sh`). Details in `docs/03`.
 
 ## Key cheat-sheet
 `SUPER+K` pipes `sway/keys.txt` into `wofi --dmenu`, giving an on-screen

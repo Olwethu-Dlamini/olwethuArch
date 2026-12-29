@@ -122,3 +122,7 @@
   workspace/launcher shortcuts and stops the 5 min lock and 10 min screen-off while it is on
   screen, because gamepad input does not count as activity. Wine's OpenGL renderer is faster
   but hangs the GPU on this chip; DXVK has not.
+- 2026-12-28: the lock screen, idle timer, lid script and Sway now log to the journal, to find out
+  why the lock picture stopped responding after the lid was opened that day. Everything that locks
+  runs `sway/lock.sh`. This does not fix the freeze; how to read the log and unlock from a console
+  is in `docs/12-troubleshooting.md`.

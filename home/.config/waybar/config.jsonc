@@ -38,7 +38,7 @@
         "menu-actions": {
             "apps": "~/.config/sway/launcher.sh",
             "settings": "~/.config/waybar/panels/quick_settings.py",
-            "lock": "swaylock -f",
+            "lock": "~/.config/sway/lock.sh",
             "sleep": "systemctl suspend",
             "logout": "~/.config/waybar/panels/power_confirm.py logout",
             "reboot": "~/.config/waybar/panels/power_confirm.py reboot",

@@ -32,6 +32,15 @@ alias vi=nvim vim=nvim
 alias ll='ls -lah'
 alias ..='cd ..'
 
+# --- sway typed at the login prompt: keep its messages (journalctl -t sway); on the console they were lost ---
+sway() {
+    if (($# == 0)); then
+        systemd-cat -t sway sway -V
+    else
+        command sway "$@"
+    fi
+}
+
 # --- fuzzy finder: Ctrl-R history, Ctrl-T files, Alt-C directories ---
 if command -v fzf >/dev/null; then
     eval "$(fzf --bash)"

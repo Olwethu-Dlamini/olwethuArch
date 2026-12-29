@@ -20,7 +20,7 @@ the lid is shut: `lid.sh wake`); lock before sleep. Super+Ctrl+L locks straight 
 first means every key typed on coming back goes into the password (the hearts screensaver that
 used to come first swallowed the first keys, `docs/12`). The swaylock background is
 `swaylock/emelda.png`: "Emelda my lala" over hearts, with the centre left clear for the password
-ring (`docs/04`).
+ring (`docs/04`). Everything that locks runs `sway/lock.sh`, which is swaylock plus a log (`docs/04`).
 
 ## Keybindings (`$mod` = Super)
 Omarchy-flavoured: `Return` terminal, `Space` launcher, `Escape`/`Alt+Space`

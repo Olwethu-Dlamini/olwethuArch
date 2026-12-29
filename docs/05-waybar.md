@@ -86,4 +86,4 @@ Python + GTK3 + gtk-layer-shell (`python-gobject`, `gtk-layer-shell`), no extra 
 - `BAR_HEIGHT` in `common.py` must match `"height"` in `config.jsonc`; the cards drop 6px below it.
 
 Tools it calls: `nmcli`, `bluetoothctl`, `rfkill`, `wpctl`, `pactl`, `brightnessctl`, `makoctl`,
-`playerctl` (media row; hidden without it), `swaylock`, `systemctl`, `swaymsg`.
+`playerctl` (media row; hidden without it), `sway/lock.sh`, `systemctl`, `swaymsg`.

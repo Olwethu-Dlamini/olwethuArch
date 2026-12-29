@@ -23,6 +23,7 @@ foot
 fzf
 gamemode
 gamescope
+gammastep
 git
 github-cli
 gnome-keyring

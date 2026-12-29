@@ -110,6 +110,8 @@
   keys, and the same hearts picture stays behind the lock screen. Closing the lid with no other
   screen only powers the panel off, so the lock screen keeps every key typed after opening it.
   Details in `docs/12-troubleshooting.md`.
+- 2026-12-22: Quick Settings has a Night Light tile that tints the screen warm (3500 K) with
+  `gammastep`, a new package.
 - 2026-12-25: FIFA 18 plays fullscreen at about 45 fps in a match (it was 6-13 and froze).
   `~/fifa18.sh` starts it under Wine + DXVK inside gamescope: the game draws 1280x720 (its
   minimum) and gamescope stretches it to the panel. It runs in its own systemd scope, so the

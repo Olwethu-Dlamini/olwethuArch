@@ -22,7 +22,7 @@ the only accent, red only for a nearly empty battery. 30px tall, flat, full widt
   it. Keys: arrows move a day or a week, Page Up/Down a month, T or Home back to today.
 - **Status group:** a click on any of the four icons (or Super+S) opens Quick Settings
   (`panels/quick_settings.py`): battery and lock/power/✕ (close) buttons on top; Wi-Fi, Bluetooth, Power
-  Mode and Do Not Disturb tiles; volume and brightness sliders with their %; a media row while
+  Mode, Do Not Disturb and Night Light tiles; volume and brightness sliders with their %; a media row while
   something plays. Volume goes to 150% like pavucontrol: a tick marks 100%, and past it the
   figure turns purple (boost). The arrow on the Wi-Fi tile lists networks in range (saved ones
   connect at once, new secured ones ask for the password inline); the Bluetooth arrow lists
@@ -45,6 +45,9 @@ the only accent, red only for a nearly empty battery. 30px tall, flat, full widt
 - **Do Not Disturb:** the tile switches mako to its `do-not-disturb` mode (notifications are kept
   but not shown) and sends Waybar signal 9, so `custom/dnd` shows or hides the moon; a click on
   the moon turns it off.
+- **Night Light:** the tile runs `panels/nightlight.sh toggle`, which starts or stops `gammastep`
+  to tint the screen warm at a fixed 3500 K (`TEMP` in the script; lower is more orange). It stays
+  on until switched off; there is no sunset schedule.
 - **Claude usage (`custom/claudebar`):** the Claude icon and the current session %, from
   `~/.local/bin/claudebar` (https://github.com/mryll/claudebar, 0.10.7, built from source). The
   tooltip shows the session, weekly and per-model limits. It refreshes every 300 s, the minimum,

@@ -128,3 +128,5 @@
   why the lock picture stopped responding after the lid was opened that day. Everything that locks
   runs `sway/lock.sh`. This does not fix the freeze; how to read the log and unlock from a console
   is in `docs/12-troubleshooting.md`.
+- 2027-01-01: raise the UPower hibernate threshold from 10% to 30% battery, with low and
+  critical warnings at 40% and 35%.

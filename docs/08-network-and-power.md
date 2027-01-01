@@ -28,6 +28,11 @@
   `echo 0 | sudo tee /sys/bus/platform/drivers/ideapad_acpi/VPC2004:00/conservation_mode`
   (it turns back on at the next boot). While it is on, the battery on the bar is purple and
   Quick Settings says "held at 60%" (`docs/05`).
+- **Battery hibernate:** UPower warns at 40% (low) and 35% (critical), and requests
+  hibernation at 30% while discharging. From the repo root, apply the policy with
+  `sudo install -m 644 etc/UPower/UPower.conf /etc/UPower/UPower.conf`, then
+  `sudo systemctl restart upower.service`. Do this with AC connected and the battery
+  above 40%. Hibernation requires working swap and can be blocked by a sleep inhibitor.
 - **Time/mirrors:** `systemd-timesyncd`, and `reflector.timer` refreshing the ten
   fastest HTTPS mirrors from South Africa, Germany and the Netherlands (`--country ZA,DE,NL
   --latest 10 --sort rate`).
